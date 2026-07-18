@@ -55,7 +55,3 @@ Scrypted DeviceProvider (AprilairePlugin)
 |----------------|-----:|
 | V1.00 Wi‑Fi (8000-class) | **8000** |
 | Some 6000-series (field) | **7000** |
-
-## Related open source
-
-- [pyaprilaire](https://github.com/chamberlain2007/pyaprilaire) / Home Assistant `aprilaire` — production reference for edge cases (S86, model IDs).

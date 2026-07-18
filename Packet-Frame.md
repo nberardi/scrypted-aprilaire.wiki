@@ -37,7 +37,7 @@ Field: REV   SEQ   CNT_H  CNT_L  [     PAYLOAD     ]         CRC
 ### CRC
 
 - Computed over REV, SEQ, CNT, and entire PAYLOAD.
-- Implementation in this project: lookup-table CRC in `AprilaireClient.ts` (same family as pyaprilaire poly `0x31`).
+- Implementation in this project: lookup-table CRC in `AprilaireClient.ts`.
 
 > Narrative text in the guide sometimes labels the trailer “Reserved `0xFF`.” The **formal frame table** defines the last byte as **8-bit CRC**. Real implementations use CRC; example packets may show `0xFF` when that is the computed CRC or as a simplified illustration.
 

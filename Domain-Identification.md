@@ -64,4 +64,4 @@
 | First field | Postal / location — up to 7 characters + null padding (US ZIP / Canadian postal examples in guide) |
 | Second field | Name — up to 15 characters + null; default like `Aprilaire_8920W` |
 
-Layout used by this project / pyaprilaire: 7 text + null + 15 text (+ null handling). See unit tests for expected parsing.
+Layout used by this project: 7 text + null + 15 text (+ null handling). See unit tests for expected parsing.
