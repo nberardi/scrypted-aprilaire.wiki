@@ -4,6 +4,7 @@
 * [Packet Frame](Packet-Frame)
 * [Actions](Actions-and-Transactions)
 * [Temperature](Temperature-Encoding)
+* [Temperature Conversion Table](Temperature-Conversion-Table)
 * [NACK Codes](NACK-Codes)
 * [Best Practices](Best-Practices)
 * [Attribute Table](Attribute-Table)

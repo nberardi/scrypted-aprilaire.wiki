@@ -19,6 +19,7 @@ This wiki is the project’s protocol documentation for [scrypted-aprilaire](htt
 | [NACK Codes](NACK-Codes) | H.5 |
 | [Best Practices](Best-Practices) | J |
 | [Attribute Table](Attribute-Table) | K |
+| [Temperature Conversion Table](Temperature-Conversion-Table) | Appendix |
 
 ### Functional domains (full attribute payloads)
 | Page | Domain | Byte |
@@ -43,4 +44,4 @@ This wiki is the project’s protocol documentation for [scrypted-aprilaire](htt
 
 - Packet layout is the **same for all models** listed in the guide; unsupported fields are ignored per equipment capabilities.
 - Community extensions (e.g. S86, 6000-series ports, extra model IDs) are called out under [Codebase Mapping](Codebase-Mapping) and are **not** in V1.00.
-- This is an implementation summary, not a substitute for official Partners install manuals.
+- This is a developer transcription of the guide for integration work; official Partners install manuals remain authoritative for hardware installation.

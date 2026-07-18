@@ -64,3 +64,7 @@ decode(byte):
 ## Away setpoint indices (not packed temps)
 
 Away heat/cool use **small integer indices**, not the packed temperature byte — see [Domain Scheduling](Domain-Scheduling) §3.2.
+
+## Full conversion table
+
+See [Temperature Conversion Table](Temperature-Conversion-Table) for the complete °C ↔ °F appendix from the guide.

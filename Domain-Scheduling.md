@@ -58,26 +58,58 @@ Defaults (guide best practices): Heat 62 °F, Cool 85 °F, Fan Auto.
 |--|--|
 | COS | Yes |
 | Access | R/W |
-| Read selector | **Required** — day index 0–6 (Sun–Sat) as Read Request data |
+| Read selector | **Required** — day index as Read Request data: `0`–`6` = Sunday–Saturday |
 
-Large payload: day selector + four events (Wake / Leave / Return / Sleep), each with start minute/hour, fan, heat SP, cool SP (packed temps).
+Programs the four daily events (Wake, Leave, Return, Sleep). Events are ordered by **start time**, not event name. Deadband rules apply on write when mode is Auto.
 
-| Day byte (write) | Meaning |
-|-----------------:|---------|
+### Payload
+
+| Field | Byte | Values |
+| --- | --- | --- |
+| Day | Byte 0 | 0: Sunday 1: Monday 2: Tuesday 3: Wednesday 4: Thursday 5: Friday 6: Saturday 7: Week days (value is not valid during a read request) 8: Weekend days (value is not valid during a read request) 9: All Days (7) (value is not valid during a read request) 10-255: Reserved |
+| Wake Start Minute | Byte 1 | 0 – 59: Minute60-255: Reserved |
+| Wake Start Hour | Byte 2 | 0-23: Hour24-255: Reserved |
+| Wake Fan | Byte 3 | 0: Reserved 1: On 2: Auto 3: Circ 4-255: Reserved |
+| Wake Heat Setpoint | Byte 4 | bits 7: Heat Setpoint Sign 0: Positive 1: Negative bits 6: Heat Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Heat Setpoint in Celsius (refer to appendix on for C / F conversion) 0-3: Reserved (out of range)4-32: Heat Setpoint 32-63: Reserved (out of range) |
+| Wake Cool Setpoint | Byte 5 | bits 7: Cool Setpoint Sign 0: Positive 1: Negative bits 6: Cool Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Cool Setpoint in Celsius (refer to appendix on for C / F conversion) 0-9: Reserved (out of range)10-37: Cool Setpoint 38-63: Reserved (out of range) |
+| Leave Start Minute | Byte 6 | 0 – 59: Minute 60-255: Reserved |
+| Leave Start Hour | Byte 7 | 0-23: Hour24-255: Reserved |
+| Leave Fan | Byte 8 | 0: Reserved 1: On 2: Auto 3: Circ 4-255: Reserved |
+| Leave Heat Setpoint | Byte 9 | bits 7: Heat Setpoint Sign 0: Positive 1: Negative bits 6: Heat Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Heat Setpoint in Celsius (refer to appendix on for C / F conversion) 0-3: Reserved (out of range)4-32: Heat Setpoint 32-63: Reserved (out of range) |
+| Leave Cool Setpoint | Byte 10 | bits 7: Cool Setpoint Sign 0: Positive 1: Negative bits 6: Cool Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Cool Setpoint in Celsius (refer to appendix on for C / F conversion) 0-9: Reserved (out of range)10-37: Cool Setpoint 38-63: Reserved (out of range) |
+| Return Start Minute | Byte 11 | 0 – 59: Minute 60-255: Reserved |
+| Return Start Hour | Byte 12 | 0-23: Hour24-255: Reserved |
+| Return Fan | Byte 13 | 0: Reserved 1: On 2: Auto 3: Circ 4-255: Reserved |
+| Return Heat Setpoint | Byte 14 | bits 7: Heat Setpoint Sign 0: Positive 1: Negative bits 6: Heat Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Heat Setpoint in Celsius (refer to appendix on for C / F conversion) 0-3: Reserved (out of range)4-32: Heat Setpoint 32-63: Reserved (out of range) |
+| Return Cool Setpoint | Byte 15 | bits 7: Cool Setpoint Sign 0: Positive 1: Negative bits 6: Cool Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Cool Setpoint in Celsius (refer to appendix on for C / F conversion) 0-9: Reserved (out of range)10-37: Cool Setpoint 38-63: Reserved (out of range) |
+| Sleep Start Minute | Byte 16 | 0 – 59: Minute 60-255: Reserved |
+| Sleep Start Hour | Byte 17 | 0-23: Hour24-255: Reserved |
+| Sleep Fan | Byte 18 | 0: Reserved 1: On 2: Auto 3: Circ 4-255: Reserved |
+| Sleep Heat Setpoint | Byte 19 | bits 7: Heat Setpoint Sign 0: Positive 1: Negative bits 6: Heat Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Heat Setpoint in Celsius (refer to appendix on for C / F conversion) 0-3: Reserved (out of range)4-32: Heat Setpoint 32-63: Reserved (out of range) |
+| Sleep Cool Setpoint | Byte 20 | bits 7: Cool Setpoint Sign 0: Positive 1: Negative bits 6: Cool Setpoint ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Cool Setpoint in Celsius (refer to appendix on for C / F conversion) 0-9: Reserved (out of range)10-37: Cool Setpoint 38-63: Reserved (out of range) |
+
+### Day selector (Byte 0)
+
+| Value | Meaning |
+| ---: | --- |
 | 0–6 | Sunday–Saturday |
-| 7 | Weekdays (write only) |
-| 8 | Weekend (write only) |
-| 9 | All days (write only) |
+| 7 | Weekdays (write only; not valid on read) |
+| 8 | Weekend (write only; not valid on read) |
+| 9 | All days (write only; not valid on read) |
 
-Per event (pattern repeats for Wake, Leave, Return, Sleep):
 
-- Start minute 0–59  
-- Start hour 0–23  
-- Fan: 1 On, 2 Auto, 3 Circ  
-- Heat setpoint (packed °C)  
-- Cool setpoint (packed °C)  
+### Event pattern
 
-Events ordered by start time, not name. Deadband rules apply on write in Auto.
+Each of Wake / Leave / Return / Sleep uses five bytes:
+
+1. Start minute (0–59)
+2. Start hour (0–23)
+3. Fan (1 On, 2 Auto, 3 Circ)
+4. Heat setpoint (packed temperature byte)
+5. Cool setpoint (packed temperature byte)
+
+
+See [Temperature Encoding](Temperature-Encoding) for setpoint bits.
 
 ## 3.4 Schedule Hold
 
