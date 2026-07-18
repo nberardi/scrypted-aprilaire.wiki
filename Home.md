@@ -1,35 +1,46 @@
 # Aprilaire WiFi Thermostat Protocol
 
-Complete conversion of **Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide V1.00**
-(HCT ≥ v1.1.0.53 · Thermostat ≥ v1.04 · Radio ≥ v4.1).
+Working reference for home-automation integrators, derived from:
 
-This wiki is a **full** conversion of the guide (all sections, paragraphs, tables, and text-box diagrams).
-The manufacturer `.docx` is not stored in the git repository.
+**Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide V1.00**  
+(HCT ≥ v1.1.0.53 · Thermostat ≥ v1.04 · Radio ≥ v4.1)
 
-## Guide contents
+This wiki is the project’s protocol documentation for [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire). The manufacturer `.docx` is **not** stored in the git repository.
 
-- [Revision History](00-Revision-History)
-- [Introduction & Application Notes](01-Introduction)
-- [Thermostat Provisioning](02-Provisioning)
-- [Transaction Types](03-Transactions)
-- [Packet Frame & Payload](04-Packet-Frame)
-- [Payload Actions](05-Actions)
-- [Packet Examples](06-Packet-Examples)
-- [Best Practices](07-Best-Practices)
-- [Attribute Table](08-Attribute-Table)
-- [Functional Domain: Setup (0x01)](Domain-01-Setup)
-- [Functional Domain: Control (0x02)](Domain-02-Control)
-- [Functional Domain: Scheduling (0x03)](Domain-03-Scheduling)
-- [Functional Domain: Alerts (0x04)](Domain-04-Alerts)
-- [Functional Domain: Sensors (0x05)](Domain-05-Sensors)
-- [Functional Domain: Lockout (0x06)](Domain-06-Lockout)
-- [Functional Domain: Status (0x07)](Domain-07-Status)
-- [Functional Domain: Identification (0x08)](Domain-08-Identification)
-- [Functional Domain: Messaging (0x09)](Domain-09-Messaging)
-- [Functional Domain: Display (0x0A)](Domain-10-Display)
-- [Temperature Conversion Table](11-Temperature-Conversion-Table)
+## Contents
 
-## Project notes (not part of the manufacturer guide)
+### Protocol fundamentals
+| Page | Guide sections |
+|------|----------------|
+| [Overview & Provisioning](Protocol-Overview) | A, C, D, E |
+| [Packet Frame](Packet-Frame) | F, G |
+| [Actions & Transactions](Actions-and-Transactions) | H, I |
+| [Temperature Encoding](Temperature-Encoding) | G, appendix conversion table |
+| [NACK Codes](NACK-Codes) | H.5 |
+| [Best Practices](Best-Practices) | J |
+| [Attribute Table](Attribute-Table) | K |
 
-- [Codebase Mapping](Codebase-Mapping)
-- [Implementation Backlog](Implementation-Backlog)
+### Functional domains (full attribute payloads)
+| Page | Domain | Byte |
+|------|--------|-----:|
+| [Setup](Domain-Setup) | Setup | `0x01` |
+| [Control](Domain-Control) | Control | `0x02` |
+| [Scheduling](Domain-Scheduling) | Scheduling | `0x03` |
+| [Alerts](Domain-Alerts) | Alerts | `0x04` |
+| [Sensors](Domain-Sensors) | Sensors | `0x05` |
+| [Lockout](Domain-Lockout) | Lockout | `0x06` |
+| [Status](Domain-Status) | Status | `0x07` |
+| [Identification](Domain-Identification) | Identification | `0x08` |
+| [Messaging & Display](Domain-Messaging-Display) | Messaging / Display | `0x09` / `0x0A` |
+
+### Project-specific
+| Page | Notes |
+|------|--------|
+| [Codebase Mapping](Codebase-Mapping) | Guide → scrypted-aprilaire `src/` |
+| [Implementation Backlog](Implementation-Backlog) | Ranked GitHub issues |
+
+## Scope notes
+
+- Packet layout is the **same for all models** listed in the guide; unsupported fields are ignored per equipment capabilities.
+- Community extensions (e.g. S86, 6000-series ports, extra model IDs) are called out under [Codebase Mapping](Codebase-Mapping) and are **not** in V1.00.
+- This is an implementation summary, not a substitute for official Partners install manuals.
