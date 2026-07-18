@@ -1,7 +1,7 @@
 # Functional Domain: Identification (0x08)
 
 > **Source:** Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide **V1.00**  
-> Complete guide text and tables (converted from the official document; not summarized).  
+> Complete guide text, tables, and diagram text (converted from the official document; not summarized).  
 > Project: [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire)
 
 
@@ -22,7 +22,7 @@ The Revision & Model Attribute is used to read the revision information for the 
 | Firmware Major Revision | Byte 1 | 0-255: Major Firmware Revision |
 | Firmware Minor Revision | Byte 2 | 0-255: Minor Firmware Revision |
 | Protocol Major Revision | Byte 3 | 0-255: Protocol Revision |
-| Model Number | Byte 4 | 0: 8476W 1: 8810 2: 8620W 3: 8820 4: 8910W 5: 8830 6: 8920W 7:8840           8-255: Reserved |
+| Model Number | Byte 4 | 0: 8476W 1: 8810 2: 8620W 3: 8820 4: 8910W 5: 8830 6: 8920W 7:8840          8-255: Reserved |
 | Gainspan Firmware Major Revision | Byte 5 | 0-255: Major Firmware Revision |
 | Gainspan Firmware Minor Revision | Byte 6 | 0-255: Minor Firmware Revision |
 
@@ -36,9 +36,9 @@ The Revision & Model Attribute is used to read the revision information for the 
 | MAC Address | COS Supported: No |  |
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Read (A read request of this packet will also return an Alerts COS) |  |  |
-| 1st two digits | Byte 0 | 0-179: reserved 180: (Hex B4) Default            181-255:  Reserved Octet value |
-| 2nd two digits | Byte 1 | 0-129: reserved 130: (Hex 82) Default            131-255:  Reserved Octet value |
-| 3rd two digits | Byte 2 | 0-84: reserved 85: (Hex 55) Default            86-255:  Reserved Octet value |
+| 1st two digits | Byte 0 | 0-179: reserved 180: (Hex B4) Default           181-255:  Reserved Octet value |
+| 2nd two digits | Byte 1 | 0-129: reserved 130: (Hex 82) Default           131-255:  Reserved Octet value |
+| 3rd two digits | Byte 2 | 0-84: reserved 85: (Hex 55) Default           86-255:  Reserved Octet value |
 | 4th two digits | Byte 3 | 0-255:  Octet value |
 | 5th two digits | Byte 4 | 0-255:  Octet value |
 | 6th two digits | Byte 5 | 0-255:  Octet value |

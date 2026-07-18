@@ -1,7 +1,7 @@
 # Functional Domain: Control (0x02)
 
 > **Source:** Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide **V1.00**  
-> Complete guide text and tables (converted from the official document; not summarized).  
+> Complete guide text, tables, and diagram text (converted from the official document; not summarized).  
 > Project: [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire)
 
 
@@ -26,10 +26,10 @@ Notes:
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Read/Write |  |  |
 | COS Caused By: System Mode is changed with the Mode button at the thermostat. Fan Mode is changed with the Fan button at the thermostat. Setpoint is changed using the Setpoint button at the thermostat Setpoint is changed using the Increment Setpoint attribute. Hold is ended at the thermostat using the Hold button. Setpoint or Fan Mode changes because a Hold Ends. Setpoint or Fan Mode changes because of a Next event transition. Program Hold attribute is written over the protocol changing the setpoint or Fan Mode. Timed Lockout expires causing the setpoint or Fan Mode to change. Lockout settings are modified causing the thermostat to revert to the original settings. Setpoint is modified over the protocol causes opposing setpoint to change to satisfy the deadband. Mode changed to auto at the thermostat or over the protocol causing a deadband violation that causes a setpoint to change. Note: The 8810 is not capable of displaying Air Cleaning Permanent Modes, but it can operate in these modes. To synchronize the application display, the 8810 will always update the permanent Air Clean mode and send Air Cleaning COS when the Fan Mode changes. A Fan Mode On will cause a COS for Air Cleaning On. A  Fan Mode Auto will cause a COS for Air Cleaning Off. A  Fan Mode Circ will cause a COS for Air Cleaning Automatic. |  |  |
-| Mode | Byte0 | 0: Null 1: Off 2: Heat 3: Cool 4: Emergency Heat 5: Auto 6-255: Reserved |
-| Fan | Byte1 | 0: Null 1: On 2: Auto 3: Circ 4-255: Reserved |
-| Heat Setpoint | Byte2 | bits 7: Heat Setpoint Sign 0: Positive (Use positive when sending a null value) 1: Negative bits 6: Heat Setpoint ½ Celsius Indicator 0: “.0” Celsius (Use “.0” when sending a null value) 1: “.5” Celsius bits 5-0: Heat Setpoint in Celsius (refer to appendix 1 for C / F conversion) 0: Null 1-3: Reserved (out of range) 4-32: Heat Setpoint 32-63: Reserved (out of range) |
-| Cool Setpoint | Byte3 | bits 7: Cool Setpoint Sign 0: Positive (Use positive when sending a null value) 1: Negative bits 6: Cool Setpoint ½ Celsius Indicator 0: “.0” Celsius (Use “.0” when sending a null value) 1: “.5” Celsius bits 5-0: Cool Setpoint in Celsius (refer to appendix 1 for C / F conversion) 0: Null 1-9: Reserved (out of range) 10-37: Cool Setpoint 38-63: Reserved (out of range) |
+| Mode | Byte0 | 0: Null1: Off 2: Heat 3: Cool 4: Emergency Heat 5: Auto 6-255: Reserved |
+| Fan | Byte1 | 0: Null1: On 2: Auto 3: Circ 4-255: Reserved |
+| Heat Setpoint | Byte2 | bits 7: Heat Setpoint Sign 0: Positive (Use positive when sending a null value) 1: Negative bits 6: Heat Setpoint ½ Celsius Indicator 0: “.0” Celsius (Use “.0” when sending a null value) 1: “.5” Celsius bits 5-0: Heat Setpoint in Celsius (refer to appendix 1 for C / F conversion) 0: Null 1-3: Reserved (out of range)4-32: Heat Setpoint 32-63: Reserved (out of range) |
+| Cool Setpoint | Byte3 | bits 7: Cool Setpoint Sign 0: Positive (Use positive when sending a null value) 1: Negative bits 6: Cool Setpoint ½ Celsius Indicator 0: “.0” Celsius (Use “.0” when sending a null value) 1: “.5” Celsius bits 5-0: Cool Setpoint in Celsius (refer to appendix 1 for C / F conversion) 0: Null 1-9: Reserved (out of range)10-37: Cool Setpoint 38-63: Reserved (out of range) |
 
 
 ## 2.2  Increment Setpoint
@@ -51,10 +51,10 @@ For humidity deadband violations:
 | Increment Setpoint | Used to increase or decrease the setpoint over the protocol. | COS Supported: No |
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Write |  |  |
-| Heat setpoint | Byte 0 | 0: Decrement 1: Increment 2: Null 3-255: Reserved |
-| Cool setpoint | Byte 1 | 0: Decrement 1: Increment 2: Null 3-255: Reserved |
-| Humidifier setpoint | Byte 2 | 0: Decrement 1: Increment 2: Null 3-255: Reserved |
-| Dehumidifier setpoint | Byte 3 | 0: Decrement 1: Increment 2: Null 3-255: Reserved |
+| Heat setpoint | Byte 0 | 0: Decrement1: Increment 2: Null 3-255: Reserved |
+| Cool setpoint | Byte 1 | 0: Decrement1: Increment 2: Null 3-255: Reserved |
+| Humidifier setpoint | Byte 2 | 0: Decrement1: Increment 2: Null 3-255: Reserved |
+| Dehumidifier setpoint | Byte 3 | 0: Decrement1: Increment 2: Null 3-255: Reserved |
 
 
 ## 2.3  Dehumidification Setpoint
@@ -70,7 +70,7 @@ The Dehumidification Setpoint Attribute is used to set the Dehumidification Setp
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Read/Write |  |  |
 | COS Caused By: User changes the setpoint at the thermostat. Setpoint is changed using the Increment Setpoint attribute. Humidifier Setpoint Change causes deadband violation and a change to Dehumidification setpoint. |  |  |
-| Dehumidification Setpoint | Byte 0 | 0: Off 1-39: Reserved 40-90: %RH Set Point 91-255: Reserved |
+| Dehumidification Setpoint | Byte 0 | 0: Off1-39: Reserved 40-90: %RH Set Point 91-255: Reserved |
 
 
 ## 2.4  Humidification Setpoint
@@ -89,7 +89,7 @@ Note: The range is different based on the Setting of humidification mode to manu
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Read/Write |  |  |
 | COS Caused By: User changes the setpoint at the thermostat. Setpoint is changed using the Increment Setpoint attribute. Dehumidifier Setpoint change causes a deadband violation and a change to Humidification setpoint. ODT is uninstalled so humidification mode changes from Auto to Manual mode causing a change to the setpoint. |  |  |
-| Humidifier Setpoint | Byte 0 | 0: Off 1-7: Auto Mode Setpoint 8-9: Reserved 10-50: %RH Setpoint (Manual mode) 51-255: Reserved |
+| Humidifier Setpoint | Byte 0 | 0: Off 1-7: Auto Mode Setpoint 8-9: Reserved10-50: %RH Setpoint (Manual mode) 51-255: Reserved |
 
 
 ## 2.5  Fresh Air Setting
@@ -138,8 +138,8 @@ The Thermostat/IAQ Available Attribute is a read only attribute used by the Home
 | Thermostat/IAQ Available | Used to by the Home Automation System to determine what Thermostat/IAQ Equipment is available | COS Supported: Yes |
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Read |  |  |
-| Thermostat Modes | Byte 0 | 0: Reserved 1: Heat 2: Cool 3: Heat and Cool 4: Heat, EmHeat and Cool 5: Heat, Cool, and Auto 6: Heat, EmHeat, Cool and Auto 7-255: Reserved |
-| Air Cleaning | Byte 1 | 0: No 1: Yes 2-255: Reserved |
-| Fresh Air Ventilation (except 8810) | Byte 2 | 0: No 1: Yes 2-255: Reserved |
-| Dehumidification (except 8810) | Byte 3 | 0: No 1: Yes 2-255: Reserved |
-| Humidification (except 8810) | Byte 4 | 0: None 1: Auto 2: Manual 3-255: Reserved |
+| Thermostat Modes | Byte 0 | 0: Reserved 1: Heat 2: Cool 3: Heat and Cool 4: Heat, EmHeat and Cool5: Heat, Cool, and Auto 6: Heat, EmHeat, Cool and Auto 7-255: Reserved |
+| Air Cleaning | Byte 1 | 0: No1: Yes 2-255: Reserved |
+| Fresh Air Ventilation (except 8810) | Byte 2 | 0: No1: Yes 2-255: Reserved |
+| Dehumidification (except 8810) | Byte 3 | 0: No1: Yes 2-255: Reserved |
+| Humidification (except 8810) | Byte 4 | 0: None1: Auto 2: Manual 3-255: Reserved |

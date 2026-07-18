@@ -1,7 +1,7 @@
 # Functional Domain: Status (0x07)
 
 > **Source:** Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide **V1.00**  
-> Complete guide text and tables (converted from the official document; not summarized).  
+> Complete guide text, tables, and diagram text (converted from the official document; not summarized).  
 > Project: [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire)
 
 
@@ -100,8 +100,8 @@ The Thermostat Status Attribute is used to notify the Home Automation System tha
 | WiFi Thermostat Protocol Permissions: Read |  |  |
 | COS Caused By: Heating status changes. Cooling status changes. Progressive Recovery status changes. Fan status changes. |  |  |
 | Heating Equipment Status | Byte0 | 0: Not Active (Idle) 1: Equipment Wait (Wait) 2: Stage 1(On) 3: Stage 1 and  2 (On) 4: Stage 1, 2, and  3 (On) 5: Comp 1 (On) 6: Comp 1 and 2 (On) 7: Aux Heat 1 (On) 8: Aux Heat 2 (On) 9: Comp1, Elec Heat 1 (On) 10: Comp1, Elec Heat 2 (On) 11: Comp 1 and 2, Elec Heat 1 (On) 12: Comp 1 and 2, Elec Heat 2 (On) 13: Elec Heat 1 (On) 14: Elec Heat 2 (On) 15-255: Reserved |
-| Cooling Equipment Status | Byte1 | 0: Not Active (Idle) 1: Equipment Wait 2: Stage 1 (On) 3: Stage 1 and 2(On) 4: Stage 1, 2, and  3 (On) 5: Comp 1 (On) 6: Comp 1 and 2 (On) 7-255: Reserved |
-| Progressive Recovery | Byte2 | 0: Not Active 1: Active (Progressive Recovery) 2-255: Reserved |
+| Cooling Equipment Status | Byte1 | 0: Not Active (Idle) 1: Equipment Wait 2: Stage 1 (On) 3: Stage 1 and 2(On) 4: Stage 1, 2, and  3 (On) 5: Comp 1 (On) 6: Comp 1 and 2 (On)7-255: Reserved |
+| Progressive Recovery | Byte2 | 0: Not Active 1: Active (Progressive Recovery)2-255: Reserved |
 | Fan | Byte3 | 0: Not Active (Off) 1: Active (On) 2-255: Reserved Note: The Active status will correspond to the Fan Icon being displayed on the thermostat screen. |
 
 
@@ -118,10 +118,10 @@ The IAQ Status Attribute is used to notify the Home Automation System that, Dehu
 | --- | --- | --- |
 | WiFi Thermostat Protocol Permissions: Read |  |  |
 | COS Caused By: Dehumidification status changes. Humidification status changes. Ventilation status changes. Air Cleaning status changes. |  |  |
-| Dehumidification | Byte0 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Whole Home Active (On) 3: Overcooling to dehumidify (On) 4: Off (Off) 5-255: Reserved |
-| Humidification | Byte1 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Active (On) 3: Off (Off) 4-255: Reserved |
-| Ventilation | Byte2 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Active (On) 3: High Temperature Lockout (Idle) 4: Low Temperature Lockout (Idle) 5: High RH Lockout (Idle) 6: Off 7-255: Reserved |
-| Air Cleaning | Byte3 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Active (On) 3: Off (Off) 4-255: Reserved |
+| Dehumidification | Byte0 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Whole Home Active (On) 3: Overcooling to dehumidify (On) 4: Off (Off)5-255: Reserved |
+| Humidification | Byte1 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Active (On) 3: Off (Off)4-255: Reserved |
+| Ventilation | Byte2 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Active (On)3: High Temperature Lockout (Idle) 4: Low Temperature Lockout (Idle) 5: High RH Lockout (Idle) 6: Off 7-255: Reserved |
+| Air Cleaning | Byte3 | 0: Not Active (Idle) 1: Equipment Wait (Idle) 2: Active (On) 3: Off (Off)4-255: Reserved |
 
 
 ## 7.8  Thermostat Errors
@@ -134,4 +134,4 @@ The IAQ Status Attribute is used to notify the Home Automation System that, Dehu
 | --- | --- | --- |
 | Wi-Fi Thermostat Protocol Permissions: Read | Debug Permissions: Read |  |
 | COS Caused By: Any of the below errors becoming active Any of the below errors becoming inactive |  |  |
-| Thermostat Error | Byte 0 | bits 7-0 Thermostat Errors 0: No Error 1: E1 Built-in Temp sensor open 2: E2 Built-in Temp sensor short 3: E3 Non-volatile memory access error (except 8840) 4: E4 Reserved 5: E5 ECM communication lost (except 8810 & 8820) 6: E6 Remote Temp sensor open (except 8810) 7: E7 Remote Temp sensor short (except 8810) 8: E8 Support Module Temp lost  9-255: Reserved |
+| Thermostat Error | Byte 0 | bits 7-0 Thermostat Errors 0: No Error1: E1 Built-in Temp sensor open2: E2 Built-in Temp sensor short3: E3 Non-volatile memory access error (except 8840)4: E4 Reserved5: E5 ECM communication lost (except 8810 & 8820)6: E6 Remote Temp sensor open (except 8810)7: E7 Remote Temp sensor short (except 8810)8: E8 Support Module Temp lost 9-255: Reserved |

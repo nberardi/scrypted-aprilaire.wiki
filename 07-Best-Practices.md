@@ -1,7 +1,7 @@
 # J.  Best Practices
 
 > **Source:** Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide **V1.00**  
-> Complete guide text and tables (converted from the official document; not summarized).  
+> Complete guide text, tables, and diagram text (converted from the official document; not summarized).  
 > Project: [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire)
 
 

@@ -3,7 +3,7 @@
 Complete conversion of **Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide V1.00**
 (HCT ≥ v1.1.0.53 · Thermostat ≥ v1.04 · Radio ≥ v4.1).
 
-This wiki contains the **full** guide content (all sections, paragraphs, and tables).
+This wiki is a **full** conversion of the guide (all sections, paragraphs, tables, and text-box diagrams).
 The manufacturer `.docx` is not stored in the git repository.
 
 ## Guide contents

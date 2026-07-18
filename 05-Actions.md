@@ -1,7 +1,7 @@
 # H.  Payload Actions
 
 > **Source:** Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide **V1.00**  
-> Complete guide text and tables (converted from the official document; not summarized).  
+> Complete guide text, tables, and diagram text (converted from the official document; not summarized).  
 > Project: [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire)
 
 
@@ -27,20 +27,20 @@ Note: The following attributes require Read Request Data to specify details of t
 | Attribute Read Request | Read Request Data 1 byte | Description |
 | --- | --- | --- |
 | Permanent Messages | 0x00 | Permanent Message 1 |
-| Permanent Messages | 0x01 | Permanent Message 2 |
-| Permanent Messages | 0x02 | Permanent Message 3 |
-| Permanent Messages | 0x03 | Permanent Message 4 |
+|  | 0x01 | Permanent Message 2 |
+|  | 0x02 | Permanent Message 3 |
+|  | 0x03 | Permanent Message 4 |
 | Schedule Day | 0x00 | Schedule Day Sunday |
-| Schedule Day | 0x01 | Schedule Day Monday |
-| Schedule Day | 0x02 | Schedule Day Tuesday |
-| Schedule Day | 0x03 | Schedule Day Wednesday |
-| Schedule Day | 0x04 | Schedule Day Thursday |
-| Schedule Day | 0x05 | Schedule Day Friday |
-| Schedule Day | 0x06 | Schedule Day Saturday |
+|  | 0x01 | Schedule Day Monday |
+|  | 0x02 | Schedule Day Tuesday |
+|  | 0x03 | Schedule Day Wednesday |
+|  | 0x04 | Schedule Day Thursday |
+|  | 0x05 | Schedule Day Friday |
+|  | 0x06 | Schedule Day Saturday |
 | Support Module | 0x00 | Support Module 1 |
-| Support Module | 0x01 | Support Module 2 |
-| Support Module | 0x02 | Support Module 3 |
-| Support Module | 0x03 | Support Module 4 |
+|  | 0x01 | Support Module 2 |
+|  | 0x02 | Support Module 3 |
+|  | 0x03 | Support Module 4 |
 
 
 ## 3.  Read Response
