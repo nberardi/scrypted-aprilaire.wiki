@@ -1,57 +1,63 @@
-# Codebase Mapping (scrypted-aprilaire)
+# Codebase Mapping
 
-How this repository implements Guide V1.00.
+How [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire) maps to Guide V1.00. This page is **project documentation**, not part of the manufacturer guide.
 
-## Architecture
+## Layers
 
 ```
 Scrypted DeviceProvider (AprilairePlugin)
   ├── AprilaireThermostat / Humidifier / Dehumidifier / OutdoorThermometer
   └── AprilaireClient + AprilaireSocket
-        └── FunctionalDomain*.ts  (binary codecs)
+        └── FunctionalDomain*.ts
 ```
 
-## Source map
+## Source files
 
-| Concern | Location |
-|---------|----------|
-| TCP, CRC, enums, temp codec, frame parse | `src/AprilaireClient.ts` |
-| NACK object | `src/BasePayloadResponse.ts` (`NackResponse`) |
-| Control | `src/FunctionalDomainControl.ts` |
-| Scheduling | `src/FunctionalDomainScheduling.ts` |
-| Sensors | `src/FunctionalDomainSensors.ts` |
-| Status / COS / Sync | `src/FunctionalDomainStatus.ts` |
-| Setup (partial) | `src/FunctionalDomainSetup.ts` |
-| Alerts (parse) | `src/FunctionalDomainAlerts.ts` |
-| Identification | `src/FunctionalDomainIdentification.ts` |
+| Concern | File |
+|---------|------|
+| TCP, CRC, enums, temperature codec, frame parse | `src/AprilaireClient.ts` |
+| NACK | `src/BasePayloadResponse.ts` (`NackResponse`) |
+| Control (2.x) | `src/FunctionalDomainControl.ts` |
+| Scheduling (3.x) | `src/FunctionalDomainScheduling.ts` |
+| Sensors (5.x) | `src/FunctionalDomainSensors.ts` |
+| Status (7.x) COS / Sync | `src/FunctionalDomainStatus.ts` |
+| Setup (1.x) partial | `src/FunctionalDomainSetup.ts` |
+| Alerts (4.x) | `src/FunctionalDomainAlerts.ts` |
+| Identification (8.x) | `src/FunctionalDomainIdentification.ts` |
 | Lockout / Messaging / Display | stubs |
 | Multi-stat ODT & hold broadcast | `src/AprilairePlugin.ts` |
 | Protocol unit tests | `tests/` (`npm test`) |
 
-## Implementation status vs guide
+## Guide coverage in this repo
 
-| Area | Status |
-|------|--------|
-| Frame, CRC, actions | Done |
-| Temperature encode/decode | Done |
-| Control 2.1, 2.3, 2.4, 2.7 | Done (product) |
-| Control 2.5–2.6 Fresh air / air clean | Parse only |
-| Control 2.2 Increment | Missing |
-| Scheduling hold / heat blast / away codecs | Done; hold UX partial |
-| Schedule settings / day | Missing |
-| Sensors 5.2 + 5.4 written ODT | Done |
-| Sensors 5.1 / 5.3 | Partial / missing |
-| Status COS write + Sync + status/IAQ/error | Done (product depth varies) |
-| NACK parse | Done; auto-retry queue missing |
-| Setup scale + partial installer | Partial |
-| Date/time | Missing |
-| Alerts | Parse; weak product surface |
-| Identification | Done (name attr `0x05`) |
-| Lockout / messaging / display | Missing |
+| Guide area | Status |
+|------------|--------|
+| Frame, CRC, actions | Implemented |
+| Temperature encode/decode | Implemented |
+| 2.1, 2.3, 2.4, 2.7 | Implemented |
+| 2.5, 2.6 | Response parse only |
+| 2.2 Increment Setpoint | Not implemented |
+| 3.4 Hold, 3.5 Heat Blast, 3.2 Away codecs | Implemented; hold UX partial |
+| 3.1 Schedule Settings, 3.3 Schedule Day | Not implemented |
+| 5.2 Controlling sensors, 5.4 Written ODT | Implemented |
+| 5.1, 5.3 | Partial / not implemented |
+| 7.1 COS write, 7.2 Sync, 7.6–7.8 | Implemented |
+| NACK parse | Implemented; auto-retry queue not implemented |
+| 1.3 Scale; partial 1.1 | Partial |
+| 1.4 Date and Time | Not implemented |
+| 4.x Alerts | Parse; limited product surface |
+| 8.x Identification (name attr 0x05) | Implemented |
+| 6.x, 9.x, 10.x | Not implemented |
 
 ## Ports
 
-| Guide / series | Port |
-|----------------|-----:|
-| V1.00 Wi‑Fi (8000-class) | **8000** |
-| Some 6000-series (field) | **7000** |
+| Source | Port |
+|--------|-----:|
+| Guide V1.00 | 8000 |
+| Some 6000-series devices in the field | 7000 |
+
+## Model numbers
+
+Guide §8.1: 0=8476W, 1=8810, 2=8620W, 3=8820, 4=8910W, 5=8830, 6=8920W, 7=8840.
+
+Also recognized in this repo: 14=8840M, 28=6003.
