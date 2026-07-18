@@ -1,35 +1,47 @@
 # Temperature Encoding
 
+**Guide:** §G payload notes · heat/cool setpoint bit layout · appendix conversion table
+
 ## Rules
 
-- Wire temperatures are always **Celsius**.
-- Display scale (°F/°C) is separate (**Setup / Scale**); convert at the UI boundary.
-- Half-degree resolution using a packed byte.
+1. All temperatures on the wire are **Celsius**.
+2. Display units (°F vs °C) are controlled by **Setup / Scale** (`0x01` / `0x03`) and apply only at the UI.
+3. Resolution is **0.5 °C** via a packed single byte.
+4. Convert using the guide conversion table (0.5 °C steps). When F→C has duplicate F entries, use the **first** table row (e.g. 64 °F → **17.5 °C**, not 18 °C).
 
-## Byte layout
+## Packed temperature byte
 
 | Bits | Meaning |
-|------|---------|
+|-----:|---------|
 | 7 | Sign: `0` = positive, `1` = negative |
 | 6 | Half degree: `0` = `.0`, `1` = `.5` |
-| 5–0 | Integer magnitude (0–63) |
+| 5–0 | Integer magnitude 0–63 |
 
-Special:
+### Null on write
 
-| Value | Meaning on writes |
-|------:|-------------------|
-| `0x00` | **Null** — do not modify this setpoint field |
+| Condition | Encoding |
+|-----------|----------|
+| Do not change field | Entire byte `0x00` |
+| Null heat/cool | Positive sign, no half bit, magnitude 0 |
 
-For heat setpoints the guide also documents valid magnitude ranges (e.g. heat ~4–32 °C region); out-of-range writes NACK.
+### Valid ranges (setpoints — guide)
 
-## Encode / decode (reference)
+| Field | Typical valid magnitude region |
+|-------|--------------------------------|
+| Heat setpoint | ~4–32 °C (bits 5–0) |
+| Cool setpoint | ~10–37 °C |
+| Outdoor sensor value | 0–55; negatives limited (guide notes ODT negatives limited to 40 magnitude) |
+
+Out-of-range writes → NACK `0x10`.
+
+## Algorithms
 
 ```
 encode(celsius):
-  sign = 0x80 if celsius < 0 else 0
-  mag  = abs(celsius)
+  negative = celsius < 0
+  mag = abs(celsius)
   half = 0x40 if (mag % 1) >= 0.5 else 0
-  return floor(mag) + half + sign
+  return floor(mag) + half + (0x80 if negative else 0)
 
 decode(byte):
   value = byte & 0x3F
@@ -38,23 +50,17 @@ decode(byte):
   return value
 ```
 
-Implemented in this repo as `convertTemperatureToByte` / `convertByteToTemperature` in `src/AprilaireClient.ts`.
+**scrypted-aprilaire:** `convertTemperatureToByte` / `convertByteToTemperature` in `src/AprilaireClient.ts`.
 
-## Guide examples
+## Documented examples
 
-| °C | Byte | Context |
-|----|------|---------|
-| 21.0 | `0x15` | Heat SP 70 °F |
-| 26.5 | `0x5A` | Cool SP 80 °F |
-| 21.5 | `0x55` | Indoor 71 °F COS example |
-| 43.5 | `0x6B` | Out-of-range heat example |
+| Physical | °C | Byte | Notes |
+|----------|-----|------|--------|
+| 70 °F heat | 21.0 | `0x15` | Guide §G write example |
+| 80 °F cool | 26.5 | `0x5A` | Guide §G write example |
+| 71 °F room | 21.5 | `0x55` | Guide §I COS example |
+| 110 °F heat (invalid) | 43.5 | `0x6B` | Guide §I OOR → NACK 0x10 |
 
-## Conversion table note
+## Away setpoint indices (not packed temps)
 
-Guide appendix lists F↔C pairs at 0.5 °C steps. When converting F→C and two C values map to the same F, **use the first table entry** (e.g. 64 °F → 17.5 °C, not 18 °C).
-
-## Written outdoor temperature (§5.4)
-
-- Host may write outdoor °C for thermostats in **Automation** outdoor-sensor mode.
-- Status byte on write must be `0` (status is read/COS only).
-- Refresh **more often than every 10 minutes** or thermostat treats ODT as timed out.
+Away heat/cool use **small integer indices**, not the packed temperature byte — see [Domain Scheduling](Domain-Scheduling) §3.2.

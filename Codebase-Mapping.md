@@ -1,62 +1,61 @@
-# Codebase Mapping
+# Codebase Mapping (scrypted-aprilaire)
 
-How Guide V1.00 maps onto **scrypted-aprilaire**.
+How this repository implements Guide V1.00.
 
-## Layers
+## Architecture
 
 ```
-Scrypted (DeviceProvider)
-  └── AprilairePlugin          multi-stat ODT/hold sync, discovery
-        └── Device classes     Thermostat / Humidifier / Dehumidifier / OutdoorThermometer
-              └── AprilaireClient + AprilaireSocket   TCP, CRC, parse
-                    └── FunctionalDomain*.ts          request/response codecs
+Scrypted DeviceProvider (AprilairePlugin)
+  ├── AprilaireThermostat / Humidifier / Dehumidifier / OutdoorThermometer
+  └── AprilaireClient + AprilaireSocket
+        └── FunctionalDomain*.ts  (binary codecs)
 ```
 
-## File map
+## Source map
 
-| Area | Source |
+| Concern | Location |
+|---------|----------|
+| TCP, CRC, enums, temp codec, frame parse | `src/AprilaireClient.ts` |
+| NACK object | `src/BasePayloadResponse.ts` (`NackResponse`) |
+| Control | `src/FunctionalDomainControl.ts` |
+| Scheduling | `src/FunctionalDomainScheduling.ts` |
+| Sensors | `src/FunctionalDomainSensors.ts` |
+| Status / COS / Sync | `src/FunctionalDomainStatus.ts` |
+| Setup (partial) | `src/FunctionalDomainSetup.ts` |
+| Alerts (parse) | `src/FunctionalDomainAlerts.ts` |
+| Identification | `src/FunctionalDomainIdentification.ts` |
+| Lockout / Messaging / Display | stubs |
+| Multi-stat ODT & hold broadcast | `src/AprilairePlugin.ts` |
+| Protocol unit tests | `tests/` (`npm test`) |
+
+## Implementation status vs guide
+
+| Area | Status |
 |------|--------|
-| Entry | `src/main.ts` |
-| Plugin | `src/AprilairePlugin.ts` |
-| TCP / CRC / enums / temp | `src/AprilaireClient.ts` |
-| Devices | `src/AprilaireThermostat*.ts`, Humidifier, Dehumidifier, OutdoorThermometer |
-| Protocol codecs | `src/FunctionalDomain*.ts`, `BasePayloadRequest/Response.ts` |
-| Tests (guide oracle) | `tests/` |
-| Debug proxy | `tools/aprilaire-proxy/` |
-
-## Implementation status (summary)
-
-| Domain / feature | Status |
-|------------------|--------|
-| Frame, CRC, actions | Implemented |
-| Temp encode/decode | Implemented (P0) |
-| Control setpoints/mode, hum/dehum, IAQ available | Implemented |
-| Fresh air / air cleaning | Parse only |
-| Increment setpoint | Missing |
-| Schedule hold / heat blast / away codecs | Implemented; hold UX partial |
+| Frame, CRC, actions | Done |
+| Temperature encode/decode | Done |
+| Control 2.1, 2.3, 2.4, 2.7 | Done (product) |
+| Control 2.5–2.6 Fresh air / air clean | Parse only |
+| Control 2.2 Increment | Missing |
+| Scheduling hold / heat blast / away codecs | Done; hold UX partial |
 | Schedule settings / day | Missing |
-| COS write + Sync | Implemented |
-| NACK parse | Implemented; auto-retry queue missing |
-| Sensors controlling + written ODT | Implemented |
-| Support modules | Missing |
-| Alerts parse | Partial product surface |
-| Identification | Implemented (name attr 0x05) |
+| Sensors 5.2 + 5.4 written ODT | Done |
+| Sensors 5.1 / 5.3 | Partial / missing |
+| Status COS write + Sync + status/IAQ/error | Done (product depth varies) |
+| NACK parse | Done; auto-retry queue missing |
+| Setup scale + partial installer | Partial |
 | Date/time | Missing |
-| Lockout / messaging / display | Stubs |
-| Deadband enforcement | Missing |
-| TCP sticky reassembly | Missing |
+| Alerts | Parse; weak product surface |
+| Identification | Done (name attr `0x05`) |
+| Lockout / messaging / display | Missing |
 
 ## Ports
 
-| Series | Typical port |
-|--------|--------------|
-| 8800 Wi‑Fi (guide) | 8000 |
-| 6000-series (community) | 7000 |
+| Guide / series | Port |
+|----------------|-----:|
+| V1.00 Wi‑Fi (8000-class) | **8000** |
+| Some 6000-series (field) | **7000** |
 
-## Tests
+## Related open source
 
-```bash
-npm test
-```
-
-Tests assert guide-correct behavior (attribute numbers, temperature bits, hold layout, NACK policy). See `tests/README.md`.
+- [pyaprilaire](https://github.com/chamberlain2007/pyaprilaire) / Home Assistant `aprilaire` — production reference for edge cases (S86, model IDs).

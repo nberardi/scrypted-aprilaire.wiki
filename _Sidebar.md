@@ -1,13 +1,23 @@
-**Protocol**
+**Fundamentals**
 * [Home](Home)
 * [Overview](Protocol-Overview)
 * [Packet Frame](Packet-Frame)
 * [Actions](Actions-and-Transactions)
 * [Temperature](Temperature-Encoding)
-* [Attribute Table](Attribute-Table)
-* [Functional Domains](Functional-Domains)
-* [Best Practices](Best-Practices)
 * [NACK Codes](NACK-Codes)
+* [Best Practices](Best-Practices)
+* [Attribute Table](Attribute-Table)
+
+**Domains**
+* [Setup](Domain-Setup)
+* [Control](Domain-Control)
+* [Scheduling](Domain-Scheduling)
+* [Alerts](Domain-Alerts)
+* [Sensors](Domain-Sensors)
+* [Lockout](Domain-Lockout)
+* [Status](Domain-Status)
+* [Identification](Domain-Identification)
+* [Messaging & Display](Domain-Messaging-Display)
 
 **Project**
 * [Codebase Mapping](Codebase-Mapping)

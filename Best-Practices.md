@@ -1,53 +1,61 @@
-# Best Practices (Guide §J)
+# Best Practices (Connect / Sync)
 
-On **every connect**, synchronize host and thermostat. After initial sync, rely on **COS** (and occasional reads).
+**Guide:** §J Best Practices
 
-> **Sync attribute** can replace many individual reads: write Sync `0x01` to dump all subscribed COS data.
+On **every connection**, synchronize host state with the thermostat. After that, rely on **COS** (and occasional reads).  
 
-## Checklist
+> **Sync** (Status attribute `0x02`) can replace many individual reads: write `0x01` to dump all subscribed COS messages, thermostat errors, and a Sync-complete COS.
 
-| # | Action | Attribute |
-|---|--------|-----------|
-| 1 | Manage COS subscriptions (read optional, write desired set) | Status / COS |
-| 2 | Temperature scale for display | Setup / Scale |
-| 3 | Set date and time (≥ monthly) | Setup / Date and Time |
-| 4 | Read available thermostat & IAQ modes | Control / IAQ Available |
-| 5 | Read current setpoints & mode | Control / Setpoint & Mode |
-| 6 | Deadband for Auto dual setpoints | Installer Settings |
-| 7 | Hum/dehum setpoints if available | Control / 3–4 |
-| 8 | Fresh air if available | Control / 5 |
-| 9 | Air cleaning if available | Control / 6 |
-| 10 | Schedule enable / program | Scheduling / 1, 3 |
-| 11 | Hold status | Scheduling / 4 |
-| 12 | Thermostat equipment status | Status / 6 |
-| 13 | IAQ equipment status | Status / 7 |
-| 14 | Support modules | Sensors / 3 |
-| 15 | Controlling sensors; multi-stat ODT write | Sensors / 2, 4 |
-| 16 | Away enable + Away settings | Installer + Scheduling / 2 |
-| 17 | Heat Blast if enabled | Scheduling / 5 |
-| 18 | Service reminders | Alerts / 1 |
-| 19 | Hi/Lo temp & RH alerts | Alerts / 2 |
-| 20 | Name / permanent messages | Identification / 5, Messaging |
+## Recommended connect checklist
 
-## Multi-thermostat outdoor temperature
+| # | Action | How |
+|---|--------|-----|
+| 1 | Manage COS subscriptions | Read/write Status / COS (`0x07`/`0x01`) — enable only what you use |
+| 2 | Temperature scale | Setup / Scale |
+| 3 | Set date & time | Setup / Date and Time — **at least monthly** |
+| 4 | Available modes / IAQ | Control / Thermostat & IAQ Available |
+| 5 | Current setpoints & mode | Control / Setpoint & Mode — hide unused SP per mode |
+| 6 | Deadband | Installer Settings — enforce before dual-SP writes in Auto |
+| 7 | Hum / dehum setpoints | Control 3–4 if available from step 4 |
+| 8 | Fresh air | Control 5 if available |
+| 9 | Air cleaning | Control 6 if available |
+| 10 | Schedule enable / program | Scheduling 1 & 3 — or disable onboard schedule and drive externally |
+| 11 | Hold status | Scheduling 4 |
+| 12 | Thermostat equipment status | Status 6 |
+| 13 | IAQ equipment status | Status 7 if available |
+| 14 | Support modules | Sensors 3 |
+| 15 | Sensors + multi-stat ODT | Sensors 2; Written ODT (5.4) **&lt; every 10 minutes** |
+| 16 | Away | Installer Away enable + Scheduling Away settings / hold |
+| 17 | Heat Blast | If installer-enabled; Scheduling 5 |
+| 18 | Service reminders | Alerts 1 (if installer-enabled) |
+| 19 | Hi/Lo temp & RH alerts | Alerts 2 at power-up |
+| 20 | Name / messages | Identification 5; Messaging 1–2 |
 
-1. Find which stats have real outdoor sensors vs **Automation** mode (installer outdoor sensor field).
-2. Read controlling outdoor temp from a source stat.
-3. Write **Written Outdoor Temperature** to Automation stats **more often than every 10 minutes**.
+## Deadband (§J.6 / §2.1 notes)
 
-## Deadband (Auto)
+- In **Auto**, heat and cool must stay at least **deadband** apart (default **3 °F**).
+- Example: Heat 70, Cool 73, deadband 3 → lowering cool to 72 requires lowering heat to 69.
+- Thermostat may auto-correct and send COS when mode changes to Auto with a conflict.
+- Dual-setpoint writes that violate deadband may **NACK** or accept with modification of the non-active SP (see guide notes on partial vs full writes).
 
-Minimum separation between heat and cool setpoints (default 3 °F). If host adjusts one setpoint inside the deadband, either:
+## Multi-thermostat outdoor temperature (§J.15 / §5.4)
 
-- Adjust the opposing setpoint, or  
-- Receive NACK / thermostat auto-correction + COS.
+1. Read installer **outdoor sensor** mode: Not installed / Installed / **Automation**.
+2. Source stats with real outdoor sensors provide controlling outdoor temp.
+3. Write **Written Outdoor Temperature** to Automation stats more often than **every 10 minutes**.
+4. If no update for 10 minutes, Automation ODT is treated as **timed out**.
 
-## This plugin’s current bootstrap
+## Schedule strategies (§J.10)
 
-`AprilaireClient.connect` currently:
+1. Use the thermostat’s 7-day / 4-event program and edit via Schedule Day, **or**
+2. Set schedule **non-programmable** and drive setpoints/fan from the automation system.
 
-1. Read MAC, Revision/Model, Name, IAQ Available  
-2. Write COS subscription vector  
-3. Plugin writes **Sync** after device discovery  
+## Hold notes (§J.11 / §3.4)
 
-See [Codebase Mapping](Codebase-Mapping) and [Implementation Backlog](Implementation-Backlog) for gaps vs this checklist.
+- Cancel: hold type = **Disabled**, other fields **Null**.
+- Temporary / Vacation need end date/time fields populated when active.
+- Away uses Away Settings setpoints/fan (not necessarily in the hold packet the same way).
+
+## scrypted-aprilaire today
+
+Connect path roughly: read MAC + model + name + IAQ available → write COS vector → Sync after discovery. Gaps vs this checklist are tracked in [Implementation Backlog](Implementation-Backlog).

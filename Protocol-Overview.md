@@ -1,58 +1,62 @@
-# Protocol Overview
+# Overview & Provisioning
+
+**Guide:** §A Introduction · §C Application Notes · §D Provisioning · §E Transaction types
 
 ## Purpose
 
-Binary TCP protocol between a **home automation host** and Aprilaire **Wi‑Fi thermostats** (8800-series class devices documented in Programmers Guide V1.00). Packet layout is the same across models; unsupported fields are ignored based on equipment capabilities.
+Defines the binary protocol for remote access between a **home automation host** and Aprilaire **Wi‑Fi thermostats**, including HVAC and IAQ equipment control.
 
-## Documented models (Guide V1.00)
+## Models (Guide V1.00)
 
-| Model | Notes |
-|-------|--------|
-| 8810 | Multistage programmable; Event-Based™ air cleaning |
-| 8820 | Touchscreen; humidity or ventilation; outdoor sensor; support modules |
-| 8830 | 2-piece; humidity, dehumidification, ventilation; outdoor + wireless outdoor |
-| 8840 | 7″ color; full IAQ; outdoor + wireless outdoor |
-| 8081 / 8082 | Support modules (remote temp / temp+humidity) |
+| Model | Description |
+|-------|-------------|
+| **8810** | Universal multistage programmable; Event-Based™ air cleaning |
+| **8820** | Touchscreen; humidity **or** ventilation; outdoor temp sensor; support modules |
+| **8830** | 2-piece touchscreen; humidity, dehumidification, ventilation; outdoor + wireless outdoor sensors; support modules |
+| **8840** | 7″ color 2-piece; full IAQ; outdoor + wireless outdoor; support modules |
+| **8081** | Support module — remote temperature |
+| **8082** | Support module — remote temperature + humidity |
 
-**Field extensions** (seen in community / this codebase, not in V1.00 table): model bytes `14` → 8840M, `28` → 6003; ports **7000** for some 6000-series.
+## Application notes (§C)
+
+1. Data packets are **identical across models**; fields are ignored when the model/configuration does not support them.
+2. The thermostat may use a **separate port** for Aprilaire cloud (firmware updates; 8840 weather/pollen). That is **not** this protocol.
+3. **Time synchronization is the automation system’s responsibility** (use Setup / Date and Time).
 
 ## Transport
 
 | Item | Value |
 |------|--------|
-| Layer | TCP |
-| Default port (guide) | **8000** |
-| Direction | Client (automation) connects **to** thermostat |
-| Concurrent HA sessions | Effectively **one** automation TCP client (community observation; app uses a separate path) |
-| Cloud | Separate port for firmware / 8840 weather — not this protocol |
+| Protocol | TCP |
+| Port (guide) | **8000** |
+| Model | Host connects **to** thermostat as TCP server |
+| Cloud | Separate connection; do not confuse with HA port |
 
-## Time
+> Field note (not in V1.00): some 6000-series / other models use port **7000**. Confirm per device.
 
-Automation system is responsible for **date/time** synchronization (Setup attribute Date and Time). Guide recommends updating at least monthly.
+## Provisioning (§D) — summary
 
-## Provisioning (summary)
+1. Power thermostat with **24 VAC** on RC & R.
+2. Enter provisioning / clear-Wi‑Fi mode on the thermostat (menu path varies by model; guide example is 8820: MENU → SETUP → WIFI DISCONNECT AND CLEAR SETTINGS → YES).
+3. Join thermostat AP SSID (includes model + last 6 of MAC), e.g. `APRILAIRE8820A50107`.
+4. Browser: `http://192.168.1.99/index.html` — select LAN SSID, password; optional static IP under Advanced.
+5. Save/Apply; find LAN IP (router or scan if DHCP).
+6. Connect automation client to `IP:8000`.
 
-1. Power with 24VAC (RC & R).
-2. Enter Wi‑Fi clear/provision mode on thermostat.
-3. Join AP SSID like `APRILAIRE8820A50107`.
-4. Browser: `http://192.168.1.99/index.html` — select LAN SSID/password (optional static IP).
-5. Connect automation client to assigned LAN IP on port **8000**.
+## Transaction types (§E)
 
-## Transaction types
-
-| Type | Who starts | Role |
-|------|------------|------|
-| **COS** | Thermostat | Change-of-state push when subscribed |
-| **Read Request / Response** | Host → thermostat | Poll attribute; response async |
-| **Write** | Host → thermostat | Set attributes; NACK if rejected |
+| Type | Initiator | Purpose |
+|------|-----------|---------|
+| **COS** | Thermostat | Unsolicited change-of-state when subscribed (replaces polling) |
+| **Read Request / Response** | Host → Thermostat | Query attribute; response is asynchronous |
+| **Write** | Host → Thermostat | Set attribute; **NACK** if rejected |
 | **NACK** | Thermostat | Error / rejection with status code |
 
-COS removes the need for continuous polling after subscriptions + initial Sync.
+## Design rules for integrators
 
-## Design principles for integrators
-
-1. Prefer **COS subscriptions** + **Sync** over tight polling.
-2. All temperatures on the wire are **Celsius** (½ °C resolution encoding).
-3. Multi-field writes are **all-or-nothing** (any invalid field → NACK, none applied).
-4. **Null (0)** on many fields means “do not change this field.”
-5. Deadband rules apply in Auto mode — invalid dual setpoints NACK or cause opposing SP adjustment + COS.
+1. Prefer **COS + Sync** over continuous polling.
+2. Temperatures on the wire are always **Celsius** (packed ½ °C bytes). See [Temperature Encoding](Temperature-Encoding).
+3. Multi-field **writes are atomic** — any invalid field → NACK, **no** partial apply.
+4. **Null (0)** on many multi-field attributes means “leave this sub-field unchanged.”
+5. **Deadband** applies in Auto mode; dual setpoints that violate deadband NACK or cause opposing SP correction + COS.
+6. Effectively **one** home-automation TCP session per thermostat (community observation; official app uses another path).

@@ -1,70 +1,72 @@
 # Packet Frame
 
-## Layout
+**Guide:** §F Packet Frame · §G Packet Payload
 
-Every message (host or thermostat) uses the same frame:
+## Frame layout
+
+Same for host and thermostat:
 
 | Field | Size | Description |
-|-------|------|-------------|
-| **REV** | 1 byte | Protocol revision (typically `0x01`) |
-| **SEQ** | 1 byte | Sequence number (see ranges below) |
-| **CNT** | 2 bytes | Payload length, **big-endian** |
-| **PAYLOAD** | CNT bytes | Action + domain + attribute + data (or NACK layout) |
-| **CRC** | 1 byte | 8-bit CRC over REV + SEQ + CNT + PAYLOAD |
+|-------|-----:|-------------|
+| **REV** | 1 | Protocol revision (`1`–`255`; examples use `0x01`) |
+| **SEQ** | 1 | Sequence number (see ranges) |
+| **CNT** | 2 | Payload length, **big-endian** |
+| **PAYLOAD** | CNT | Action + domain + attribute + data (or NACK form) |
+| **CRC** | 1 | 8-bit CRC over `REV ‖ SEQ ‖ CNT ‖ PAYLOAD` |
 
 ```
-Offset:  0     1     2     3     4 .............. 4+CNT-1   4+CNT
-Field:  REV   SEQ   CNT_H CNT_L  [ PAYLOAD ........ ]       CRC
+Byte:   0     1     2      3      4 ............... 4+CNT-1   4+CNT
+Field: REV   SEQ   CNT_H  CNT_L  [     PAYLOAD     ]         CRC
 ```
 
-Example (guide §G — Write setpoint/mode, CNT = 7):
-
-```
-01 00 00 07 01 02 01 00 01 15 5A [CRC]
-│  │  │     │  │  │  └─ data: mode=Null, fan=On, heat=21.0°C, cool=26.5°C
-│  │  │     │  │  └─ attribute 0x01 (Setpoint & Mode)
-│  │  │     │  └─ domain 0x02 (Control)
-│  │  │     └─ action 0x01 (Write)
-│  │  └─ count 0x0007
-│  └─ sequence 0x00
-└─ revision 0x01
-```
-
-## Sequence numbers
+### Sequence numbers (§F notes)
 
 | Source | Range |
-|--------|--------|
+|--------|------:|
 | Home automation / cloud | **0–127** |
 | Thermostat | **128–255** |
-| Read Response | **Same SEQ** as the Read Request that triggered it |
-| Retries | **Same SEQ** as the original attempt |
+| Read Response | **Same SEQ** as initiating Read Request |
+| Retries | **Same SEQ** as original packet |
 
-## CRC
+### Count
 
-- Covers: `REV || SEQ || CNT || PAYLOAD`
-- 8-bit algorithm using the project’s lookup table in `AprilaireClient.ts` (`generateCrc` / `crcMap`)
-- Must match for a frame to be accepted
+- High byte first: length `512` (`0x0200`) → bytes `0x02 0x00`.
+- For normal messages: `CNT = 3 + data_length` (Action + Domain + Attribute + data).
+- For NACK: `CNT = 2` (Action + Status only).
 
-> Note: Early narrative in the guide sometimes labels the trailer “Reserved `0xFF`”; the formal frame table defines it as **CRC**. Implementations (this project and pyaprilaire) use CRC.
+### CRC
 
-## Normal payload structure (non-NACK)
+- Computed over REV, SEQ, CNT, and entire PAYLOAD.
+- Implementation in this project: lookup-table CRC in `AprilaireClient.ts` (same family as pyaprilaire poly `0x31`).
+
+> Narrative text in the guide sometimes labels the trailer “Reserved `0xFF`.” The **formal frame table** defines the last byte as **8-bit CRC**. Real implementations use CRC; example packets may show `0xFF` when that is the computed CRC or as a simplified illustration.
+
+## Payload structure (non-NACK)
 
 | Field | Size | Description |
-|-------|------|-------------|
-| Action | 1 | See [Actions and Transactions](Actions-and-Transactions) |
-| Functional domain | 1 | Attribute group (Setup=1 … Display=10) |
+|-------|-----:|-------------|
+| Action | 1 | Write / Read / COS / … |
+| Functional domain | 1 | Attribute group |
 | Attribute | 1 | Attribute within domain |
 | Data | 0…N | Attribute-specific |
 
-`CNT = 3 + data_length` for normal messages.
+## Guide example (§G)
 
-## NACK payload structure
+Write Control / Setpoint & Mode: Null mode, Fan On, Heat 21.0 °C, Cool 26.5 °C:
 
-NACK has **no** domain/attribute:
+```
+01 00 00 07  01 02 01  00 01 15 5A  [CRC]
+│  │  └───┘  │  │  │   │  │  │  └── cool 26.5°C = 0x5A
+│  │   CNT=7 │  │  │   │  │  └──── heat 21.0°C = 0x15
+│  │         │  │  │   │  └─────── fan On = 0x01
+│  │         │  │  │   └────────── mode Null = 0x00
+│  │         │  │  └────────────── attribute 0x01
+│  │         │  └───────────────── domain Control 0x02
+│  │         └──────────────────── action Write 0x01
+│  └────────────────────────────── sequence 0x00
+└───────────────────────────────── revision 0x01
+```
 
-| Field | Size |
-|-------|------|
-| Action = `0x06` | 1 |
-| Status code | 1 |
+## Null convention
 
-`CNT = 2`. See [NACK Codes](NACK-Codes).
+When a multi-field attribute is written, a data sub-field of **0 / Null** means **do not modify** that sub-field. For temperature fields, Null also uses positive sign and `.0` fraction bits cleared (value magnitude 0).

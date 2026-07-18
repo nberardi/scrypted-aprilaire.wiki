@@ -1,31 +1,46 @@
-# Aprilaire WiFi Protocol Documentation
+# Aprilaire WiFi Thermostat Protocol
 
-Protocol and integration notes for the [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire) Scrypted plugin.
+Working reference for home-automation integrators, derived from:
 
-## Protocol documentation
+**Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide V1.00**  
+(HCT ≥ v1.1.0.53 · Thermostat ≥ v1.04 · Radio ≥ v4.1)
 
-Derived from **Aprilaire WiFi Thermostat for Home Automation — Programmer’s Guide V1.00** (HCT ≥1.1.0.53, Thermostat ≥v1.04, Radio ≥v4.1). The manufacturer `.docx` is **not** stored in this repository; these pages are the project’s working protocol reference (also publishable to the GitHub Wiki).
+This wiki is the project’s protocol documentation for [scrypted-aprilaire](https://github.com/nberardi/scrypted-aprilaire). The manufacturer `.docx` is **not** stored in the git repository.
 
-| Page | Contents |
-|------|----------|
-| [Protocol Overview](Protocol-Overview) | Models, transport, connection model |
-| [Packet Frame](Packet-Frame) | Binary frame, sequence numbers, CRC |
-| [Actions and Transactions](Actions-and-Transactions) | Write, Read, COS, NACK |
-| [Temperature Encoding](Temperature-Encoding) | Celsius wire format, bit layout, examples |
-| [Attribute Table](Attribute-Table) | Functional domains and attribute numbers |
-| [Functional Domains](Functional-Domains) | Payload summaries by domain |
-| [Best Practices](Best-Practices) | Connect-time sync checklist (§J) |
-| [NACK Codes](NACK-Codes) | Status codes and retry policy |
-| [Codebase Mapping](Codebase-Mapping) | Guide → `src/` files and implementation status |
-| [Implementation Backlog](Implementation-Backlog) | Ranked GitHub issues (P1–P3) |
+## Contents
 
-## Related
+### Protocol fundamentals
+| Page | Guide sections |
+|------|----------------|
+| [Overview & Provisioning](Protocol-Overview) | A, C, D, E |
+| [Packet Frame](Packet-Frame) | F, G |
+| [Actions & Transactions](Actions-and-Transactions) | H, I |
+| [Temperature Encoding](Temperature-Encoding) | G, appendix conversion table |
+| [NACK Codes](NACK-Codes) | H.5 |
+| [Best Practices](Best-Practices) | J |
+| [Attribute Table](Attribute-Table) | K |
 
-- Repository: https://github.com/nberardi/scrypted-aprilaire
-- Unit tests: `npm test` (guide-aligned protocol tests under `tests/`)
-- Epic backlog: https://github.com/nberardi/scrypted-aprilaire/issues/37
-- Community reference: [pyaprilaire](https://github.com/chamberlain2007/pyaprilaire) / Home Assistant `aprilaire` component
+### Functional domains (full attribute payloads)
+| Page | Domain | Byte |
+|------|--------|-----:|
+| [Setup](Domain-Setup) | Setup | `0x01` |
+| [Control](Domain-Control) | Control | `0x02` |
+| [Scheduling](Domain-Scheduling) | Scheduling | `0x03` |
+| [Alerts](Domain-Alerts) | Alerts | `0x04` |
+| [Sensors](Domain-Sensors) | Sensors | `0x05` |
+| [Lockout](Domain-Lockout) | Lockout | `0x06` |
+| [Status](Domain-Status) | Status | `0x07` |
+| [Identification](Domain-Identification) | Identification | `0x08` |
+| [Messaging & Display](Domain-Messaging-Display) | Messaging / Display | `0x09` / `0x0A` |
 
-## License note
+### Project-specific
+| Page | Notes |
+|------|--------|
+| [Codebase Mapping](Codebase-Mapping) | Guide → scrypted-aprilaire `src/` |
+| [Implementation Backlog](Implementation-Backlog) | Ranked GitHub issues |
 
-Protocol documentation here is a **developer summary** for implementing home-automation integrations. Manufacturer product names and trademarks belong to their owners. Prefer the official Partners documentation when available for installer wiring and product manuals.
+## Scope notes
+
+- Packet layout is the **same for all models** listed in the guide; unsupported fields are ignored per equipment capabilities.
+- Community extensions (e.g. S86, 6000-series ports, extra model IDs) are called out under [Codebase Mapping](Codebase-Mapping) and are **not** in V1.00.
+- This is an implementation summary, not a substitute for official Partners install manuals.
