@@ -1,7 +1,5 @@
 # Domain: Status (`0x07`)
 
-**Guide:** §7.1–§7.8
-
 ## 7.1 COS Subscriptions
 
 | | |
@@ -44,7 +42,7 @@ Each byte: `0` Not subscribed, `1` Subscribed.
 | 27 | Support Module |
 | 28 | Lockouts |
 
-Defaults are mostly subscribed (guide: bold defaults; contractor info default subscribed on some 8920W/8840). Disable unused COS to reduce traffic.
+Defaults are mostly subscribed (contractor info default subscribed on some 8920W/8840). Disable unused COS to reduce traffic.
 
 ## 7.2 Sync
 
@@ -87,7 +85,7 @@ Used during firmware update on HA-configured units.
 | 2 | Progressive recovery 0/1 |
 | 3 | Fan 0 Not active, 1 Active |
 
-Heating values (guide): 0 Not Active, 1 Equipment Wait, 2 Stage1, 3 Stage1+2, 4 Stage1+2+3, 5 Comp1, 6 Comp1+2, 7 Aux1, 8 Aux2, 9 Comp1+Elec1, … 14 Elec2.
+Heating values : 0 Not Active, 1 Equipment Wait, 2 Stage1, 3 Stage1+2, 4 Stage1+2+3, 5 Comp1, 6 Comp1+2, 7 Aux1, 8 Aux2, 9 Comp1+Elec1, … 14 Elec2.
 
 Cooling: 0 Idle, 1 Wait, 2–4 stages, 5–6 compressor combos.
 

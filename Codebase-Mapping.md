@@ -1,14 +1,14 @@
 # Codebase Mapping (scrypted-aprilaire)
 
-How this repository implements Guide V1.00.
+How this repository implements the protocol.
 
 ## Architecture
 
 ```
 Scrypted DeviceProvider (AprilairePlugin)
-  ├── AprilaireThermostat / Humidifier / Dehumidifier / OutdoorThermometer
-  └── AprilaireClient + AprilaireSocket
-        └── FunctionalDomain*.ts  (binary codecs)
+ ├── AprilaireThermostat / Humidifier / Dehumidifier / OutdoorThermometer
+ └── AprilaireClient + AprilaireSocket
+ └── FunctionalDomain*.ts (binary codecs)
 ```
 
 ## Source map
@@ -53,5 +53,5 @@ Scrypted DeviceProvider (AprilairePlugin)
 
 | Guide / series | Port |
 |----------------|-----:|
-| V1.00 Wi‑Fi (8000-class) | **8000** |
+| Default Wi‑Fi port | **8000** |
 | Some 6000-series (field) | **7000** |

@@ -1,7 +1,5 @@
 # Domain: Sensors (`0x05`)
 
-**Guide:** §5.1–§5.4
-
 ## Temperature / humidity status enums (common)
 
 ### Temperature sensor status
@@ -30,7 +28,7 @@
 | COS | No |
 | Access | R |
 
-Full array of installed sensor status/value pairs for monitoring. Prefer **§5.2** for the sensors that actually control the thermostat.
+Full array of installed sensor status/value pairs for monitoring. Prefer **** for the sensors that actually control the thermostat.
 
 | Field | Byte | Values |
 | --- | --- | --- |
@@ -92,10 +90,10 @@ The sensors **actually selected** for indoor/outdoor temperature and humidity co
 | Sensor 1 Temp Value | Byte 3 | bits 7: Sensor 1 Temp 0: Positive 1: Reserved bits 6: Wired Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Built-in Sensor value in Celsius 0-40: Value (refer to appendix 1 for C / F conversion) 41-63: Reserved (out of range) |
 | Sensor 2 Status | Byte 4 | 0: Normal 1-2: Reserved 3: Not Installed 4: Error 3-255: Reserved |
 | Sensor 2 Mode | Byte 5 | 0: Control 1: Monitor 2: Absent 3-255: Reserved |
-| Sensor 2 Temp  Value | Byte 6 | bits 7: Sensor 2 Temp 0: Positive 1: Reserved bits 6: Wired Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Built-in Sensor value in Celsius 0-40: Value (refer to appendix 1 for C / F conversion) 41-63: Reserved (out of range) |
+| Sensor 2 Temp Value | Byte 6 | bits 7: Sensor 2 Temp 0: Positive 1: Reserved bits 6: Wired Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Built-in Sensor value in Celsius 0-40: Value (refer to appendix 1 for C / F conversion) 41-63: Reserved (out of range) |
 | Sensor 2 RH Value | Byte 7 | 0: Reserved 1-99: %RH 100-255: Reserved |
 
-Modules can be configured as **Control**, **Monitor**, or **Absent**. Controlling module counts also appear in installer settings (§1.1).
+Modules can be configured as **Control**, **Monitor**, or **Absent**. Controlling module counts also appear in Setup / Installer Settings.
 
 ## 5.4 Written Outdoor Temperature Value
 
@@ -110,4 +108,4 @@ Modules can be configured as **Control**, **Monitor**, or **Absent**. Controllin
 | 0 | Outdoor sensor status | **Read/COS only.** 0 No error; 4 Timed Out. **Writes must send 0** (does not overwrite real status). |
 | 1 | Temperature | Packed °C. Writes **do not** generate COS. Negatives limited per guide. |
 
-**Staleness:** if no successful update for **10 minutes**, value is invalid / timed out. Host should refresh **more often than every 10 minutes** when sharing one outdoor sensor across multiple thermostats (§J.15).
+**Staleness:** if no successful update for **10 minutes**, value is invalid / timed out. Host should refresh **more often than every 10 minutes** when sharing one outdoor sensor across multiple thermostats.

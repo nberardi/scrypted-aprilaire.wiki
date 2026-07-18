@@ -1,7 +1,5 @@
 # Temperature Encoding
 
-**Guide:** §G payload notes · heat/cool setpoint bit layout · appendix conversion table
-
 ## Rules
 
 1. All temperatures on the wire are **Celsius**.
@@ -30,7 +28,7 @@
 |-------|--------------------------------|
 | Heat setpoint | ~4–32 °C (bits 5–0) |
 | Cool setpoint | ~10–37 °C |
-| Outdoor sensor value | 0–55; negatives limited (guide notes ODT negatives limited to 40 magnitude) |
+| Outdoor sensor value | 0–55; negatives limited (notes ODT negatives limited to 40 magnitude) |
 
 Out-of-range writes → NACK `0x10`.
 
@@ -38,16 +36,16 @@ Out-of-range writes → NACK `0x10`.
 
 ```
 encode(celsius):
-  negative = celsius < 0
-  mag = abs(celsius)
-  half = 0x40 if (mag % 1) >= 0.5 else 0
-  return floor(mag) + half + (0x80 if negative else 0)
+ negative = celsius < 0
+ mag = abs(celsius)
+ half = 0x40 if (mag % 1) >= 0.5 else 0
+ return floor(mag) + half + (0x80 if negative else 0)
 
 decode(byte):
-  value = byte & 0x3F
-  if byte & 0x40: value += 0.5
-  if byte & 0x80: value = -value
-  return value
+ value = byte & 0x3F
+ if byte & 0x40: value += 0.5
+ if byte & 0x80: value = -value
+ return value
 ```
 
 **scrypted-aprilaire:** `convertTemperatureToByte` / `convertByteToTemperature` in `src/AprilaireClient.ts`.
@@ -56,15 +54,15 @@ decode(byte):
 
 | Physical | °C | Byte | Notes |
 |----------|-----|------|--------|
-| 70 °F heat | 21.0 | `0x15` | Guide §G write example |
-| 80 °F cool | 26.5 | `0x5A` | Guide §G write example |
-| 71 °F room | 21.5 | `0x55` | Guide §I COS example |
-| 110 °F heat (invalid) | 43.5 | `0x6B` | Guide §I OOR → NACK 0x10 |
+| 70 °F heat | 21.0 | `0x15` | Guide write example |
+| 80 °F cool | 26.5 | `0x5A` | Guide write example |
+| 71 °F room | 21.5 | `0x55` | Guide COS example |
+| 110 °F heat (invalid) | 43.5 | `0x6B` | Guide OOR → NACK 0x10 |
 
 ## Away setpoint indices (not packed temps)
 
-Away heat/cool use **small integer indices**, not the packed temperature byte — see [Domain Scheduling](Domain-Scheduling) §3.2.
+Away heat/cool use **small integer indices**, not the packed temperature byte — see [Domain Scheduling](Domain-Scheduling)
 
 ## Full conversion table
 
-See [Temperature Conversion Table](Temperature-Conversion-Table) for the complete °C ↔ °F appendix from the guide.
+See [Temperature Conversion Table](Temperature-Conversion-Table) for the complete °C ↔ °F appendix .

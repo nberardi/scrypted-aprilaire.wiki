@@ -1,7 +1,5 @@
 # Actions & Transactions
 
-**Guide:** §H Payload Actions · §I Packet Examples
-
 ## Action codes
 
 | Value | Name | Direction | Notes |
@@ -52,7 +50,7 @@ These attributes require a selector byte after Action/Domain/Attribute:
 - Layout: Action `0x06` + **status code** only (`CNT = 2`). **No** domain/attribute.
 - Full codes: [NACK Codes](NACK-Codes).
 
-## Guide packet examples (§I)
+## Guide packet examples
 
 ### Example 1 — Write fan On + heat/cool setpoints
 

@@ -1,7 +1,5 @@
 # Packet Frame
 
-**Guide:** §F Packet Frame · §G Packet Payload
-
 ## Frame layout
 
 Same for host and thermostat:
@@ -15,11 +13,11 @@ Same for host and thermostat:
 | **CRC** | 1 | 8-bit CRC over `REV ‖ SEQ ‖ CNT ‖ PAYLOAD` |
 
 ```
-Byte:   0     1     2      3      4 ............... 4+CNT-1   4+CNT
-Field: REV   SEQ   CNT_H  CNT_L  [     PAYLOAD     ]         CRC
+Byte: 0 1 2 3 4 ............... 4+CNT-1 4+CNT
+Field: REV SEQ CNT_H CNT_L [ PAYLOAD ] CRC
 ```
 
-### Sequence numbers (§F notes)
+### Sequence numbers
 
 | Source | Range |
 |--------|------:|
@@ -39,7 +37,7 @@ Field: REV   SEQ   CNT_H  CNT_L  [     PAYLOAD     ]         CRC
 - Computed over REV, SEQ, CNT, and entire PAYLOAD.
 - Implementation in this project: lookup-table CRC in `AprilaireClient.ts`.
 
-> Narrative text in the guide sometimes labels the trailer “Reserved `0xFF`.” The **formal frame table** defines the last byte as **8-bit CRC**. Real implementations use CRC; example packets may show `0xFF` when that is the computed CRC or as a simplified illustration.
+> Some diagrams label the trailer as Reserved `0xFF`. The formal frame definition uses an **8-bit CRC**. Implementations use CRC.
 
 ## Payload structure (non-NACK)
 
@@ -50,20 +48,20 @@ Field: REV   SEQ   CNT_H  CNT_L  [     PAYLOAD     ]         CRC
 | Attribute | 1 | Attribute within domain |
 | Data | 0…N | Attribute-specific |
 
-## Guide example (§G)
+## Guide example
 
 Write Control / Setpoint & Mode: Null mode, Fan On, Heat 21.0 °C, Cool 26.5 °C:
 
 ```
-01 00 00 07  01 02 01  00 01 15 5A  [CRC]
-│  │  └───┘  │  │  │   │  │  │  └── cool 26.5°C = 0x5A
-│  │   CNT=7 │  │  │   │  │  └──── heat 21.0°C = 0x15
-│  │         │  │  │   │  └─────── fan On = 0x01
-│  │         │  │  │   └────────── mode Null = 0x00
-│  │         │  │  └────────────── attribute 0x01
-│  │         │  └───────────────── domain Control 0x02
-│  │         └──────────────────── action Write 0x01
-│  └────────────────────────────── sequence 0x00
+01 00 00 07 01 02 01 00 01 15 5A [CRC]
+│ │ └───┘ │ │ │ │ │ │ └── cool 26.5°C = 0x5A
+│ │ CNT=7 │ │ │ │ │ └──── heat 21.0°C = 0x15
+│ │ │ │ │ │ └─────── fan On = 0x01
+│ │ │ │ │ └────────── mode Null = 0x00
+│ │ │ │ └────────────── attribute 0x01
+│ │ │ └───────────────── domain Control 0x02
+│ │ └──────────────────── action Write 0x01
+│ └────────────────────────────── sequence 0x00
 └───────────────────────────────── revision 0x01
 ```
 

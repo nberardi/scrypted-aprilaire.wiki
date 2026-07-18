@@ -1,7 +1,5 @@
 # Domain: Control (`0x02`)
 
-**Guide:** §2.1–§2.7
-
 ## 2.1 Thermostat Setpoint & Mode Settings
 
 | | |
@@ -18,7 +16,7 @@
 
 **COS causes:** user change at thermostat; schedule/hold; protocol write; deadband-driven opposing SP change; incremental setpoint.
 
-**Notes (guide):**
+**Notes :**
 - Setpoints can be written even if current mode would not use them (stored for later).
 - Auto deadband violations: dual write may NACK; single-SP write may force opposing SP + COS.
 - Writing setpoints while schedule runs can create a **Temporary** hold.

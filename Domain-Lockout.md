@@ -1,7 +1,5 @@
 # Domain: Lockout (`0x06`)
 
-**Guide:** §6.1 Lockout Settings
-
 | | |
 |--|--|
 | COS | Yes |
@@ -20,8 +18,8 @@ Locks local thermostat controls so the homeowner cannot change mode/fan/setpoint
 | 6 | Setpoint range | Index → ±1–20 °F (0.5–10 °C steps) — see guide table |
 | 7 | Setpoint time | Index → 15–480 minutes in 15 min steps — for timed lockout |
 
-**Full:** enables mode/fan/dehum lockouts and full setpoint lockout.  
-**None:** clears those.  
+**Full:** enables mode/fan/dehum lockouts and full setpoint lockout.
+**None:** clears those.
 **Partial:** per-field configuration.
 
-Increment Setpoint over protocol is **not** restricted by lockouts (guide §2.2).
+Increment Setpoint over protocol is **not** restricted by lockouts.

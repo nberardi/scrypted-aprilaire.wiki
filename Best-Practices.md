@@ -1,8 +1,6 @@
 # Best Practices (Connect / Sync)
 
-**Guide:** §J Best Practices
-
-On **every connection**, synchronize host state with the thermostat. After that, rely on **COS** (and occasional reads).  
+On **every connection**, synchronize host state with the thermostat. After that, rely on **COS** (and occasional reads).
 
 > **Sync** (Status attribute `0x02`) can replace many individual reads: write `0x01` to dump all subscribed COS messages, thermostat errors, and a Sync-complete COS.
 
@@ -31,26 +29,26 @@ On **every connection**, synchronize host state with the thermostat. After that,
 | 19 | Hi/Lo temp & RH alerts | Alerts 2 at power-up |
 | 20 | Name / messages | Identification 5; Messaging 1–2 |
 
-## Deadband (§J.6 / §2.1 notes)
+## Deadband
 
 - In **Auto**, heat and cool must stay at least **deadband** apart (default **3 °F**).
 - Example: Heat 70, Cool 73, deadband 3 → lowering cool to 72 requires lowering heat to 69.
 - Thermostat may auto-correct and send COS when mode changes to Auto with a conflict.
-- Dual-setpoint writes that violate deadband may **NACK** or accept with modification of the non-active SP (see guide notes on partial vs full writes).
+- Dual-setpoint writes that violate deadband may **NACK** or accept with modification of the non-active SP (see notes on partial vs full writes).
 
-## Multi-thermostat outdoor temperature (§J.15 / §5.4)
+## Multi-thermostat outdoor temperature
 
 1. Read installer **outdoor sensor** mode: Not installed / Installed / **Automation**.
 2. Source stats with real outdoor sensors provide controlling outdoor temp.
 3. Write **Written Outdoor Temperature** to Automation stats more often than **every 10 minutes**.
 4. If no update for 10 minutes, Automation ODT is treated as **timed out**.
 
-## Schedule strategies (§J.10)
+## Schedule strategies
 
 1. Use the thermostat’s 7-day / 4-event program and edit via Schedule Day, **or**
 2. Set schedule **non-programmable** and drive setpoints/fan from the automation system.
 
-## Hold notes (§J.11 / §3.4)
+## Hold notes
 
 - Cancel: hold type = **Disabled**, other fields **Null**.
 - Temporary / Vacation need end date/time fields populated when active.

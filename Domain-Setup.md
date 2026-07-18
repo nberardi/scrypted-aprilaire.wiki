@@ -1,7 +1,5 @@
 # Domain: Setup (`0x01`)
 
-**Guide:** §1.1–§1.8
-
 ## 1.1 Thermostat Installer Settings
 
 | | |
@@ -30,7 +28,7 @@ Thermostat installer settings configure equipment and control behavior. Some fie
 | Deadband (#13) | Byte 13 | 0: 2F or 1C 1: 3F or 1.5C 2: 4F or 2C 3: 5F or 2.5C4: 6F or 3C 5: 7F or 3.5C 6: 8F or 4C 7: 9F or 4.5C 8-255: Reserved Note: Deadband should be ignored if, Auto Changeover is set to disabled. |
 | Wired Remote Temperature Sensor (#14) | Byte 14 | 0: Not installed 1: Installed, no fallback 2: Installed, fallback to built-in 3: Installed, average with built-in 4-255: Reserved |
 | Outdoor Sensor (#15) (except 8810) | Byte 15 | 0: Not installed 1: Installed 2: Provided by Protocol (Automation) 3-255: Reserved |
-| Reserved | Byte 16 |  |
+| Reserved | Byte 16 | |
 | Return Air Sensor (#17) | Byte 17 | 0: Not Installed 1: Installed 2-255: Reserved |
 | Compressor Min Off Time (#18) (except Heat Cool configured) | Byte 18 | 0: Reserved 1: 1 Minute 2: 2 Minute 3: 3 Minute 4: 4 Minute 5: 5 Minute 6-255: Reserved |
 | Heating Min Off Time (#19) | Byte 19 | 0: Reserved 1: 1 Minute 2: 2 Minute 3: 3 Minute 4: 4 Minute 5: 5 Minute 6-255: Reserved Note: Heating Minimum off Time, should be ignored if 2, Control Setup is set to Cool Only and, Equipment Type, is set to Heat/Cool. |
@@ -49,9 +47,9 @@ Thermostat installer settings configure equipment and control behavior. Some fie
 | High Balance Point (#40) | Byte 32 | 0-80: degrees F (65F default) 81: Off 82-255: Reserved Note: High Balance Point should be ignored if, Outdoor Sensor is set to No Outdoor Sensor Attached OR, Equipment Type, is set to Heat/Cool |
 | Program Format (#41) | Byte 33 | 0: 7-Day Programmable 1: Non-Programmable 2-255: Reserved |
 | HVAC Service Reminder (#43) (except 8810) | Byte 34 | 0: Null 1-12: Number of Months 13: Off 14-255: Reserved |
-| Reserved | Byte 35 |  |
+| Reserved | Byte 35 | |
 | Turn Off WiFi Radio (#48) | Byte 36 | 0: No (radio enabled) 1: Yes (radio diabled) 2-255 Reserved |
-| Reserved | Byte 37 |  |
+| Reserved | Byte 37 | |
 | Support Module Controlling Temp Sensors (#51) | Byte 38 | 0: None 1: One 2: Two 3: Three 4: Four 5: Five 6: Six 7: Seven 8: Eight 9-255 Reserved |
 | Support Module Controlling RH Sensors (#52) | Byte 39 | 0: None 1: One 2: Two 3: Three 4: Four 5-255 Reserved |
 | Display Monitor Support Module Sensors (#53) | Byte 40 | 0: No 1: Yes 2-255 Reserved |
@@ -68,8 +66,6 @@ Thermostat installer settings configure equipment and control behavior. Some fie
 
 Null-terminated ASCII contractor fields (name, phone, email, web).
 
-
-
 ## 1.3 Scale
 
 | | |
@@ -83,7 +79,6 @@ Null-terminated ASCII contractor fields (name, phone, email, web).
 
 Does **not** change wire encoding — temperatures on the wire remain Celsius. See [Temperature Encoding](Temperature-Encoding).
 
-
 ## 1.4 Date and Time
 
 | | |
@@ -91,7 +86,7 @@ Does **not** change wire encoding — temperatures on the wire remain Celsius. S
 | COS | No |
 | Access | R/W |
 
-Host should set the clock for schedule accuracy (guide best practices: **at least monthly**). Automation owns time base.
+Host should set the clock for schedule accuracy (**at least monthly**). Automation owns time base.
 
 | Field | Byte | Values |
 | --- | --- | --- |

@@ -1,7 +1,5 @@
 # Domain: Scheduling (`0x03`)
 
-**Guide:** §3.1–§3.5
-
 ## 3.1 Schedule Settings
 
 | | |
@@ -28,7 +26,7 @@ Disabling the program keeps current setpoints until changed via protocol or UI.
 | 1 | Away heat index | 0→15.5 °C … 5→18.5 °C (see table) |
 | 2 | Away cool index | 0→26.5 °C … 5→29.5 °C |
 
-### Heat index map (guide)
+### Heat index map
 
 | Index | °C | approx °F |
 |------:|----|----------:|
@@ -50,7 +48,7 @@ Disabling the program keeps current setpoints until changed via protocol or UI.
 | 4 | 29 | 84 |
 | 5 | 29.5 | 85 |
 
-Defaults (guide best practices): Heat 62 °F, Cool 85 °F, Fan Auto.
+Defaults: Heat 62 °F, Cool 85 °F, Fan Auto.
 
 ## 3.3 Schedule Day
 
@@ -97,7 +95,6 @@ Programs the four daily events (Wake, Leave, Return, Sleep). Events are ordered 
 | 8 | Weekend (write only; not valid on read) |
 | 9 | All days (write only; not valid on read) |
 
-
 ### Event pattern
 
 Each of Wake / Leave / Return / Sleep uses five bytes:
@@ -107,7 +104,6 @@ Each of Wake / Leave / Return / Sleep uses five bytes:
 3. Fan (1 On, 2 Auto, 3 Circ)
 4. Heat setpoint (packed temperature byte)
 5. Cool setpoint (packed temperature byte)
-
 
 See [Temperature Encoding](Temperature-Encoding) for setpoint bits.
 
@@ -149,4 +145,4 @@ NACK if DEH written when dehumidification not installed / wrong vacation config,
 |-----:|-------|
 | 0 | 0 Off, 1 On |
 
-Raises room temperature by installer offset (default **3 °**), then returns to normal setpoint. NACK if room already too warm (guide: over **85 °F**). Cancel via Heat Blast off, cancel hold, or new hold.
+Raises room temperature by installer offset (default **3 °**), then returns to normal setpoint. NACK if room already too warm (over **85 °F**). Cancel via Heat Blast off, cancel hold, or new hold.

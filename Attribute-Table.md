@@ -1,7 +1,5 @@
 # Attribute Table
 
-**Guide:** §K Attribute Table
-
 ## Functional domains
 
 | Domain | Byte | Name |
@@ -62,7 +60,7 @@
 | 2 | Alerts Status | Yes | R |
 | 3 | Alerts Settings | Yes* | R/W |
 
-\* Guide notes COS for settings primarily on 8840 when saved to EEPROM.
+\* notes COS for settings primarily on 8840 when saved to EEPROM.
 
 ### Sensors `0x05`
 

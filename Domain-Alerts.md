@@ -1,7 +1,5 @@
 # Domain: Alerts (`0x04`)
 
-**Guide:** §4.1–§4.3
-
 ## 4.1 Service Reminders Status
 
 | | |
@@ -11,7 +9,7 @@
 
 Service reminders only apply if **enabled by installer**.
 
-### Write semantics (guide)
+### Write semantics
 
 | Value | Meaning |
 |------:|---------|
@@ -57,7 +55,7 @@ Service reminders only apply if **enabled by installer**.
 | 11 | 8056 wireless outdoor | 0 None, 1 ECM error, 2 Wireless error, 3 Low battery |
 | 12 | Update complete | 0 / 1 |
 
-Default alert limits (adjustable via §4.3): High temp 90 °F, Low 45 °F, High RH 65%, Low RH 30%.
+Default alert limits (adjustable via): High temp 90 °F, Low 45 °F, High RH 65%, Low RH 30%.
 
 ## 4.3 Alerts Settings
 
@@ -66,7 +64,7 @@ Default alert limits (adjustable via §4.3): High temp 90 °F, Low 45 °F, High 
 | COS | Yes (8840 when settings are saved to EEPROM) |
 | Access | R/W |
 
-User-facing alert enables and limit setpoints (app / 8840). Defaults from guide best practices: High temp **90 °F**, Low **45 °F**, High RH **65%**, Low RH **30%**.
+User-facing alert enables and limit setpoints (app / 8840). Defaults best practices: High temp **90 °F**, Low **45 °F**, High RH **65%**, Low RH **30%**.
 
 ### Fields
 
@@ -80,7 +78,7 @@ User-facing alert enables and limit setpoints (app / 8840). Defaults from guide 
 | High Indoor RH Limit Setting (except 8810) | Byte 5 | 0-49: Reserved50-90: %RH Set point 91-255: Reserved Note: This setting controls email and alert messages |
 | Low Indoor RH Limit (except 8810) | Byte 6 | 0: Disabled 1: Enabled 2-255 Reserved Note: This setting controls email and alert messages |
 | Low Indoor RH Limit Setting (except 8810) | Byte 7 | 0-9: Reserved 10-50: %RH Set Point 51-255: Reserved Note: This setting controls email and alert messages |
-| Reserved | Byte 8-20 |  |
+| Reserved | Byte 8-20 | |
 
 ### High indoor temperature limit setting (Byte 1) — index map
 
@@ -118,7 +116,6 @@ User-facing alert enables and limit setpoints (app / 8840). Defaults from guide 
 | 29 | 99F or 35.5C |
 | 30 | 100F or 36C |
 | 31 | 101F or 36.5C |
-
 
 ### Low indoor temperature limit setting (Byte 3) — index map
 
@@ -167,13 +164,11 @@ User-facing alert enables and limit setpoints (app / 8840). Defaults from guide 
 | 40 | 72F or 20C |
 | 41 | 73F or 20.5C |
 
-
 ### RH limit settings
 
 | Field | Byte | Values |
 | --- | --- | --- |
 | High Indoor RH Limit Setting | Byte 5 | `50`–`90` = %RH (0–49 reserved) |
 | Low Indoor RH Limit Setting | Byte 7 | `10`–`50` = %RH (0–9 reserved) |
-
 
 Bytes **8–20** are reserved.

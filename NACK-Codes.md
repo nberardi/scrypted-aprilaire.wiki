@@ -1,7 +1,5 @@
 # NACK Codes
 
-**Guide:** §H.5 NACK
-
 ## Frame
 
 | Field | Size | Value |
@@ -15,7 +13,7 @@
 
 ## Status codes
 
-| Code | Name | Host action (guide) |
+| Code | Name | Host action |
 |-----:|------|---------------------|
 | `0x00` | Reserved | — |
 | `0x01` | Generic error | **Retry** 2× with 0.5–1 s delay, then clear |

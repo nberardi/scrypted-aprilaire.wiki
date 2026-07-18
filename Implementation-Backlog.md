@@ -4,11 +4,11 @@ Tracked as GitHub issues. Epic: [#37](https://github.com/nberardi/scrypted-april
 
 ## P0 — Completed
 
-- Temperature sign/magnitude encoding  
-- Thermostat Name attribute `0x05`  
-- Schedule Hold 10-byte layout / date fields  
-- Thermostat error field population  
-- Structured `NackResponse`  
+- Temperature sign/magnitude encoding
+- Thermostat Name attribute `0x05`
+- Schedule Hold 10-byte layout / date fields
+- Thermostat error field population
+- Structured `NackResponse`
 
 ## P1 — Stability
 

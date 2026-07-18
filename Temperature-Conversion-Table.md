@@ -1,10 +1,8 @@
 # Temperature Conversion Table
 
-**Guide:** Appendix (following §10.1)
-
 All protocol temperatures are Celsius. Convert for display using this table.
 When converting **Fahrenheit → Celsius** and two Celsius entries share the same Fahrenheit value,
-use the **first** table entry (example from guide: 64 °F → **17.5 °C**, not 18 °C).
+use the **first** table entry (example : 64 °F → **17.5 °C**, not 18 °C).
 
 | C | F | C | F | C | F | C | F | C | F |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -46,4 +44,4 @@ use the **first** table entry (example from guide: 64 °F → **17.5 °C**, not 
 | -22 | -8 | -2 | 28 | 18 | 64 | 38 | 100 | -21.5 | -7 |
 | -1.5 | 29 | 18.5 | 65 | 38.5 | 101 | -21 | -6 | -1 | 30 |
 | 19 | 66 | 39 | 102 | -20.5 | -5 | -0.5 | 31 | 19.5 | 67 |
-| 39.5 | 103 |  |  |  |  |  |  |  |  |
+| 39.5 | 103 | | | | | | | | |

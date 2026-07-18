@@ -1,7 +1,5 @@
 # Domain: Identification (`0x08`)
 
-**Guide:** §8.1, §8.2, §8.5
-
 ## 8.1 Revision & Model
 
 | | |
@@ -19,7 +17,7 @@
 | 5 | Radio (Gainspan) firmware major |
 | 6 | Radio firmware minor |
 
-### Model number (guide)
+### Model number
 
 | Value | Model |
 |------:|-------|
@@ -32,7 +30,7 @@
 | 6 | 8920W |
 | 7 | 8840 |
 
-> Field extensions (not V1.00): `14` → 8840M, `28` → 6003 (used in this codebase / HA).
+> Field extensions (not ): `14` → 8840M, `28` → 6003 (used in this codebase / HA).
 
 ## 8.2 MAC Address
 
@@ -44,7 +42,7 @@
 
 | Byte | Field |
 |-----:|-------|
-| 0–5 | MAC octets (guide notes default OUI-style defaults B4:82:55…) |
+| 0–5 | MAC octets (notes default OUI-style defaults B4:82:55…) |
 | 6 | Force connection: 0 none, 1 alerts/reminders, 2 weather update required |
 | 7 | HVAC vs Automation: 0 HVAC, 1 Automation |
 
@@ -57,7 +55,7 @@
 | COS | No |
 | Access | R/W |
 | Attribute number | **`0x05`** (section number is 8.5) |
-| Models | Name feature limited on some models (guide: except 8810/8820/8830 for some behaviors) |
+| Models | Name feature limited on some models (except 8810, 8820, 8830 for some behaviors) |
 
 | Region | Content |
 |--------|---------|

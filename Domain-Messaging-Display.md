@@ -1,7 +1,5 @@
 # Domains: Messaging (`0x09`) & Display (`0x0A`)
 
-**Guide:** §9.1–§9.2 · §10.1
-
 ## Messaging — not on Model 8810
 
 Characters: **uppercase alphanumeric** (and spaces). Message center: **31 characters** visual (16 top + 15 bottom). Protocol uses hex ASCII + **null** line terminators.
@@ -30,7 +28,7 @@ Characters: **uppercase alphanumeric** (and spaces). Message center: **31 charac
 | COS | No |
 | Access | R/W |
 
-Same character rules: top line + null, bottom line + null.  
+Same character rules: top line + null, bottom line + null.
 Temporary message **suspends** permanent rotation until cleared with a two-null delete write.
 
 ## 10.1 LCD Backlight Settings
