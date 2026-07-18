@@ -32,31 +32,6 @@ Null,ON,70F=21C,80F=26.5C
 0x00 0x01 0x15 0x5A
 0xFF
 Payload
-Packet Example
-Protocol Rev.
-Sequence
-Count
-Action
-Funct. Domain
-Attribute
-Data (Mode,Fan,HeatSP,CoolSP)
-Reserved
-First Rev
-None
-Bytes in Payload
-Write
-Control
-Setpoint&Mode
-Null,ON,70F=21C,80F=26.5C
-0x01
-0x00
-0x00 0x07
-0x01
-0x02
-0x01
-0x00 0x01 0x15 0x5A
-0xFF
-Payload
 ```
 
 ### Example 1: The Setpoint & Mode attribute is used to change the Fan Mode to On, set the Heat Setpoint to 70F and the Cool Setpoint to 80F.
@@ -87,52 +62,6 @@ Null,Null,110F=43.5C,Null
 0x01
 0x00 0x00 0x6B 0x00
 0xFF
-Payload
-Packet Example:
-Set Out of Range Setpoint
-Protocol Rev.
-Sequence
-Count
-Action
-Funct. Domain
-Attribute
-Data (Mode,Fan,HeatSP,CoolSP)
-Reserved
-First Rev
-None
-Bytes in Payload
-Write
-Control
-Setpoint&Mode
-Null,Null,110F=43.5C,Null
-0x01
-0x00
-0x00 0x07
-0x01
-0x02
-0x01
-0x00 0x00 0x6B 0x00
-0xFF
-Payload
-Packet Example: Nack from
-Out of Range Setpoint
-Protocol Rev.
-Sequence
-Count
-Action
-Data ()
-Reserved
-First Rev
-None
-Bytes in Payload
-Nack
-Value out of range
-0x01
-0x00
-0x00 0x02
-0x06
-0x10
-0x??
 Payload
 Packet Example: Nack from
 Out of Range Setpoint
@@ -185,63 +114,11 @@ No Error,71F=21.5C,No Error,_,No Error,_,No Error,_
 0x00 0x55 0x00 0x_ 0x00 0x_ 0x00 0x_
 0xFF
 Payload
-Packet Example:
-COS for indoor temperature change to 71F
-Protocol Rev.
-Sequence
-Count
-Action
-Funct. Domain
-Attribute
-Data (ITS,ITV,OTS,OTV,IHS,IHV,OHS,OHV)
-Reserved
-First Rev
-None
-Bytes in Payload
-COS
-Sensor Values
-Con. Sen. Values
-No Error,71F=21.5C,No Error,_,No Error,_,No Error,_
-0x01
-0x00
-0x00 0x0B
-0x05
-0x05
-0x02
-0x00 0x55 0x00 0x_ 0x00 0x_ 0x00 0x_
-0xFF
-Payload
 ```
 
 ### Example 3: Room Temp COS: This would be sent from the thermostat if the room temperature changed from 70F to 71F (and the COS was enabled)
 
 ```
-Packet Example:
-Read Response, Hold Status
-Protocol Rev.
-Sequence
-Count
-Action
-Funct. Domain
-Attribute
-Data (Hold, F,H,C,D,M,Hr,Mo,Y)
-Reserved
-First Rev
-None
-Bytes in Payload
-Read Res.
-Scheduling
-Schedule Hold
-Disabled,_,_,_,_,_,_,_,_
-0x01
-0x00
-0x00 0x0?
-0x03
-0x03
-0x04
-0x00 0x_ 0x_ 0x_ 0x_ 0x_ 0x_ 0x_ 0x_
-0x??
-Payload
 Packet Example:
 Read Response, Hold Status
 Protocol Rev.
