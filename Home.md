@@ -17,6 +17,7 @@ Binary TCP protocol for Aprilaire / AprilAire Wi‑Fi thermostats used in home a
 | [NACK Codes](NACK-Codes) | Error status codes and retry policy |
 | [Best Practices](Best-Practices) | Connect-time sync checklist |
 | [Attribute Table](Attribute-Table) | Domains and attribute numbers |
+| [Guide Errata](Guide-Errata) | Known defects in the source guide and how the wiki handles them |
 
 ### Functional domains
 | Page | Domain | Byte |

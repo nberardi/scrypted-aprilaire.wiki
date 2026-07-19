@@ -65,4 +65,4 @@ Away heat/cool use **small integer indices**, not the packed temperature byte �
 
 ## Full conversion table
 
-See [Temperature Conversion Table](Temperature-Conversion-Table) for the complete °C ↔ °F appendix .
+See [Temperature Conversion Table](Temperature-Conversion-Table) for the complete °C ↔ °F appendix.

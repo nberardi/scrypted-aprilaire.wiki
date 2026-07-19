@@ -1,6 +1,6 @@
 # Best Practices (Connect / Sync)
 
-On **every connection**, synchronize host state with the thermostat. After that, rely on **COS** (and occasional reads).
+On **every connection**, synchronize host state with the thermostat. After that, rely on **COS** (and occasional reads). Per the guide, items **17–20** are only required if the corresponding functionality is implemented in your driver.
 
 > **Sync** (Status attribute `0x02`) can replace many individual reads: write `0x01` to dump all subscribed COS messages, thermostat errors, and a Sync-complete COS.
 

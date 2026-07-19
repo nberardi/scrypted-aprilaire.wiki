@@ -4,12 +4,13 @@
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **8 bytes** |
 
 Locks local thermostat controls so the homeowner cannot change mode/fan/setpoints (or only within limits).
 
 | Byte | Field | Values |
 |-----:|-------|--------|
-| 0 | Lockout type | 0 None, 1 **Full**, 2 **Partial** |
+| 0 | Lockout type | 0 None (default), 1 **Full**, 2 **Partial** |
 | 1 | Mode lockout | 0 Disabled, 1 Enabled (ignore if type Full/None) |
 | 2 | Fan lockout | 0 / 1 |
 | 3 | Dehumidifier lockout | 0 / 1 |
@@ -23,3 +24,5 @@ Locks local thermostat controls so the homeowner cannot change mode/fan/setpoint
 **Partial:** per-field configuration.
 
 Increment Setpoint over protocol is **not** restricted by lockouts.
+
+> **Guide typo:** Byte 4 (Menu Screen Lockout) lists "0: Disabled 1: Enabled **3**-255: Reserved", leaving value 2 unaccounted; presumed intent is 2–255 reserved. See [Guide Errata](Guide-Errata).

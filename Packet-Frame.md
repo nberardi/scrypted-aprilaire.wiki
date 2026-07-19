@@ -37,7 +37,7 @@ Field: REV SEQ CNT_H CNT_L [ PAYLOAD ] CRC
 - Computed over REV, SEQ, CNT, and entire PAYLOAD.
 - Implementation in this project: lookup-table CRC in `AprilaireClient.ts`.
 
-> Some diagrams label the trailer as Reserved `0xFF`. The formal frame definition uses an **8-bit CRC**. Implementations use CRC.
+> Some diagrams in the guide label the trailer as Reserved `0xFF` — the guide's *examples* show `0xFF` because they don't compute the CRC, and its prose says the byte's return value "will vary (it is a development function)". The formal frame definition (guide note 5) defines it as an **8-bit CRC over REV+SEQ+CNT+PAYLOAD**, and all real traffic uses the CRC. Implementations must compute it.
 
 ## Payload structure (non-NACK)
 

@@ -8,6 +8,7 @@
 * [NACK Codes](NACK-Codes)
 * [Best Practices](Best-Practices)
 * [Attribute Table](Attribute-Table)
+* [Guide Errata](Guide-Errata)
 
 **Domains**
 * [Setup](Domain-Setup)

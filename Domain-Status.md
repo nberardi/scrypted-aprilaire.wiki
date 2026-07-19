@@ -42,7 +42,7 @@ Each byte: `0` Not subscribed, `1` Subscribed.
 | 27 | Support Module |
 | 28 | Lockouts |
 
-Defaults are mostly subscribed (contractor info default subscribed on some 8920W/8840). Disable unused COS to reduce traffic.
+**Defaults (guide bold):** every byte defaults to `1` Subscribed, except byte 1 (Contractor Information), which defaults to Subscribed on the 8920W/8840 only, and byte 21 (Reserved). Disable unused COS to reduce traffic.
 
 ## 7.2 Sync
 
@@ -50,6 +50,7 @@ Defaults are mostly subscribed (contractor info default subscribed on some 8920W
 |--|--|
 | COS | Complete signaled as COS |
 | Access | **W** |
+| Data length | **2 bytes** |
 
 | Byte | Field |
 |-----:|-------|
@@ -85,7 +86,7 @@ Used during firmware update on HA-configured units.
 | 2 | Progressive recovery 0/1 |
 | 3 | Fan 0 Not active, 1 Active |
 
-Heating values : 0 Not Active, 1 Equipment Wait, 2 Stage1, 3 Stage1+2, 4 Stage1+2+3, 5 Comp1, 6 Comp1+2, 7 Aux1, 8 Aux2, 9 Comp1+Elec1, … 14 Elec2.
+Heating values: 0 Not Active, 1 Equipment Wait, 2 Stage1, 3 Stage1+2, 4 Stage1+2+3, 5 Comp1, 6 Comp1+2, 7 Aux1, 8 Aux2, 9 Comp1+Elec1, 10 Comp1+Elec2, 11 Comp1+2+Elec1, 12 Comp1+2+Elec2, 13 Elec1, 14 Elec2.
 
 Cooling: 0 Idle, 1 Wait, 2–4 stages, 5–6 compressor combos.
 

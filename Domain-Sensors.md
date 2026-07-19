@@ -9,7 +9,7 @@
 | 0 | No error |
 | 1 | Out of range low |
 | 2 | Out of range high |
-| 3 | Not installed |
+| 3 | Not installed (**5.2 only** — in 5.1 the guide marks value 3 as Reserved) |
 | 4 | Open / error open |
 | 5 | Short / error short |
 
@@ -27,8 +27,9 @@
 |--|--|
 | COS | No |
 | Access | R |
+| Data length | **16 bytes** |
 
-Full array of installed sensor status/value pairs for monitoring. Prefer **** for the sensors that actually control the thermostat.
+Full array of installed sensor status/value pairs for monitoring. Prefer **[5.2 Controlling Sensors](#52-controlling-sensors-status-and-value)** for the sensors that actually control the thermostat.
 
 | Field | Byte | Values |
 | --- | --- | --- |
@@ -43,7 +44,7 @@ Full array of installed sensor status/value pairs for monitoring. Prefer **** fo
 | RAT Sensor Status (except 8810,8820) | Byte 8 | 0: No Error 1: Out of Range Low 2: Out of Range High 3: Reserved 4: Open 5: Short 6-255 Reserved |
 | RAT Sensor Value (except 8810,8820) | Byte 9 | bits 7 RAT Sensor 0: Positive 1: Negative bits 6 Outdoor Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Outdoor Sensor Value 0-55: Value (refer to appendix 1 for C / F conversion) 56-63 : Reserved (out of range) |
 | LAT Sensor Status (except 8810,8820) | Byte 10 | 0: No Error 1: Out of Range Low 2: Out of Range High 3: Reserved 4: Open 5: Short 6-255 Reserved |
-| LAT Sensor Value (except 8810,8820) | Byte11 | bits 7 LAT Sensor 0: Positive 1: Negative bits 6 Outdoor Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Outdoor Sensor Value 0-55: Value (refer to appendix 1 for C / F conversion) 56-63 : Reserved (out of range) |
+| LAT Sensor Value (except 8810,8820) | Byte 11 | bits 7 LAT Sensor 0: Positive 1: Negative bits 6 Outdoor Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Outdoor Sensor Value 0-55: Value (refer to appendix 1 for C / F conversion) 56-63 : Reserved (out of range) |
 | Wireless Outdoor Temperature Sensor Status (except 8810,8820) | Byte 12 | 0: No Error 1: Out of Range Low 2: Out of Range High 3: Reserved 4: Open 5: Short 6-255 Reserved Note: This status is for wired and wireless sensor values only |
 | Wireless Outdoor Temperature Sensor Value (except 8810,8820) | Byte 13 | bits 7 Outdoor Sensor Sign 0: Positive 1: Negative bits 6 Outdoor Sensor ½ Celsius Indicator 0: “.0” Celsius 1: “.5” Celsius bits 5-0: Outdoor Sensor Value 0-55: Value (refer to appendix 1 for C / F conversion) 56-63 : Reserved (out of range) Note: This value is for wired and wireless sensor values only |
 | Wireless Outdoor Humidity Sensor Status (except 8810,8820) | Byte 14 | 0: No Error 1: Reserved 2: Reserved 3: Not Installed 4: Error 5-255: Reserved |
@@ -51,12 +52,15 @@ Full array of installed sensor status/value pairs for monitoring. Prefer **** fo
 
 Temperature values use the packed Celsius byte (see [Temperature Encoding](Temperature-Encoding)). Humidity values are percent RH.
 
+> **Guide typo:** Byte 1 lists "0-40: Value **40**-63: Reserved" — overlapping at 40; presumed intent is 41–63 reserved (Byte 3 states 41+ reserved for the same encoding). See [Guide Errata](Guide-Errata).
+
 ## 5.2 Controlling Sensors Status and Value
 
 | | |
 |--|--|
 | COS | Yes |
 | Access | R |
+| Data length | **8 bytes** |
 
 The sensors **actually selected** for indoor/outdoor temperature and humidity control.
 
@@ -79,6 +83,7 @@ The sensors **actually selected** for indoor/outdoor temperature and humidity co
 |--|--|
 | COS | Yes |
 | Access | R |
+| Data length | **8 bytes** |
 | Read selector | Module index as Read Request data: `0`–`3` = Support Module 1–4 |
 | Models | Except 8810; up to 4 modules (8081 temp / 8082 temp+RH) |
 
@@ -101,6 +106,7 @@ Modules can be configured as **Control**, **Monitor**, or **Absent**. Controllin
 |--|--|
 | COS | Yes (status → Timed Out) |
 | Access | R/W |
+| Data length | **2 bytes** |
 | Constraint | For **Automation** outdoor-sensor mode only |
 
 | Byte | Field | Notes |

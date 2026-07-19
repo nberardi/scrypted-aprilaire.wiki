@@ -4,8 +4,9 @@
 
 | | |
 |--|--|
-| COS | Yes (primarily during Sync) |
+| COS | Yes (guide: **only** sent during a Sync) |
 | Access | R |
+| Data length | **7 bytes** |
 
 | Byte | Field |
 |-----:|-------|
@@ -30,7 +31,7 @@
 | 6 | 8920W |
 | 7 | 8840 |
 
-> Field extensions (not ): `14` → 8840M, `28` → 6003 (used in this codebase / HA).
+> Field extensions (not in the official guide): `14` → 8840M, `28` → 6003 (used in this codebase / HA).
 
 ## 8.2 MAC Address
 
@@ -38,6 +39,7 @@
 |--|--|
 | COS | No |
 | Access | R |
+| Data length | **8 bytes** |
 | Side effect | Read also returns an **Alerts COS** |
 
 | Byte | Field |
@@ -55,11 +57,11 @@
 | COS | No |
 | Access | R/W |
 | Attribute number | **`0x05`** (section number is 8.5) |
-| Models | Name feature limited on some models (except 8810, 8820, 8830 for some behaviors) |
+| Models | Guide marks this attribute "**Except 8810, 8820, 8830**" — i.e. 8840-class only |
 
 | Region | Content |
 |--------|---------|
-| First field | Postal / location — up to 7 characters + null padding (US ZIP / Canadian postal examples in guide) |
-| Second field | Name — up to 15 characters + null; default like `Aprilaire_8920W` |
+| First field | Postal / location — up to 7 characters + null padding (US ZIP / Canadian postal examples in guide). Default `00000\0\0\0` (five ASCII zeros + three nulls) |
+| Second field | Name — up to 15 characters + null; default `Aprilaire_<model>` (e.g. `Aprilaire_8920W`) |
 
 Layout used by this project: 7 text + null + 15 text (+ null handling). See unit tests for expected parsing.

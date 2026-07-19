@@ -6,6 +6,7 @@
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **4 bytes** |
 
 | Byte | Field | Values |
 |-----:|-------|--------|
@@ -16,10 +17,13 @@
 
 **COS causes:** user change at thermostat; schedule/hold; protocol write; deadband-driven opposing SP change; incremental setpoint.
 
-**Notes :**
-- Setpoints can be written even if current mode would not use them (stored for later).
-- Auto deadband violations: dual write may NACK; single-SP write may force opposing SP + COS.
-- Writing setpoints while schedule runs can create a **Temporary** hold.
+**Notes:**
+- Setpoints can be written even if current mode would not use them (stored for later use). **Exception:** on **Cool Only** or **Heat Only** installations (installer Control Setup), writes to the unused setpoint are **NACKed**.
+- **Off-mode interplay:** if the current system mode is **Off** and the mode byte is sent as **Null**, the setpoint bytes are **ignored**. Likewise, if mode **Off** is written, setpoints in the same packet are ignored.
+- Auto deadband resolution (differs from Schedule Day / Hold, which NACK):
+  - **Both** setpoints written with a violation → write **accepted**; active SP used, non-active SP auto-corrected to satisfy deadband, COS sent for the correction.
+  - **One** setpoint written with a violation → opposing SP (even if active) auto-corrected, COS sent.
+- Writing setpoints while the schedule runs creates a **Temporary Event Hold**; if a hold is active, it just modifies the active hold's setpoint.
 
 ## 2.2 Increment Setpoint
 
@@ -27,6 +31,7 @@
 |--|--|
 | COS | No (side effects via other COS) |
 | Access | **W only** |
+| Data length | **4 bytes** |
 
 | Byte | Field | Values |
 |-----:|-------|--------|
@@ -35,7 +40,7 @@
 | 2 | Humidifier | 0 / 1 / 2 |
 | 3 | Dehumidifier | 0 / 1 / 2 |
 
-Behaves like a thermostat button press (except lockouts). System mode Off + heat/cool increment → NACK. Humidity deadband: changing one side may auto-adjust the other; changing both into violation → NACK.
+Behaves like a thermostat button press (except lockouts). System mode Off + heat/cool increment → NACK. Humidity deadband: changing one side may auto-adjust the other; changing both into violation → NACK. On Cool Only / Heat Only installations, increments to the unused setpoint are NACKed.
 
 ## 2.3 Dehumidification Setpoint
 
@@ -43,6 +48,7 @@ Behaves like a thermostat button press (except lockouts). System mode Off + heat
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **1 byte** |
 | Models | Except 8810 |
 
 | Byte | Field |
@@ -57,6 +63,7 @@ NACK if dehumidification not installed or value out of range.
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **1 byte** |
 | Models | Except 8810 |
 
 | Byte | Field |
@@ -71,6 +78,7 @@ Range depends on humidification mode (auto vs manual). ODT uninstall can force a
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **2 bytes** |
 | Models | Except 8810 |
 
 | Byte | Field | Values |
@@ -86,6 +94,7 @@ When an event ends, last persistent mode resumes. NACK if not installed / OOR.
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **2 bytes** |
 
 | Byte | Field | Values |
 |-----:|-------|--------|
@@ -100,6 +109,7 @@ When an event ends, last persistent mode resumes. NACK if not installed / OOR.
 |--|--|
 | COS | Yes |
 | Access | **R** |
+| Data length | **5 bytes** |
 
 | Byte | Field | Values |
 |-----:|-------|--------|

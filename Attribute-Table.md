@@ -60,7 +60,7 @@
 | 2 | Alerts Status | Yes | R |
 | 3 | Alerts Settings | Yes* | R/W |
 
-\* notes COS for settings primarily on 8840 when saved to EEPROM.
+\* The guide notes COS for Alerts Settings is supported on the **8840 only**, sent when settings are saved to EEPROM.
 
 ### Sensors `0x05`
 
@@ -113,6 +113,6 @@
 |-----:|------|:---:|:------:|
 | 1 | LCD Backlight Settings | * | R/W |
 
-\* COS when changed at thermostat for some models.
+\* The guide's attribute table lists COS: No, but section 10.1 lists "COS caused by: backlight settings change at the thermostat", and COS Subscriptions has a Backlight Settings byte (19) — see [Guide Errata](Guide-Errata).
 
 Detail pages: [Setup](Domain-Setup) · [Control](Domain-Control) · [Scheduling](Domain-Scheduling) · [Alerts](Domain-Alerts) · [Sensors](Domain-Sensors) · [Lockout](Domain-Lockout) · [Status](Domain-Status) · [Identification](Domain-Identification) · [Messaging & Display](Domain-Messaging-Display)

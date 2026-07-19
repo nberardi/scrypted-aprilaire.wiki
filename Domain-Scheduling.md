@@ -6,10 +6,11 @@
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **1 byte** |
 
 | Byte | Field | Values |
 |-----:|-------|--------|
-| 0 | Program type | 0 Programmable, 1 Non-programmable |
+| 0 | Program type | 0 Programmable (default), 1 Non-programmable |
 
 Disabling the program keeps current setpoints until changed via protocol or UI.
 
@@ -19,6 +20,7 @@ Disabling the program keeps current setpoints until changed via protocol or UI.
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **3 bytes** |
 
 | Byte | Field | Values |
 |-----:|-------|--------|
@@ -48,7 +50,9 @@ Disabling the program keeps current setpoints until changed via protocol or UI.
 | 4 | 29 | 84 |
 | 5 | 29.5 | 85 |
 
-Defaults: Heat 62 °F, Cool 85 °F, Fan Auto.
+Defaults (guide bold): Fan `2` Auto, Heat index `2` (62 °F), Cool index `5` (85 °F).
+
+> **Guide oddity:** the heat index map jumps from 4 → 17.5 °C to 5 → **18.5** °C, skipping 18.0 °C. This matches the conversion table (64 °F → 17.5 °C, 65 °F → 18.5 °C by the first-entry rule) but means 18.0 °C is not representable here. See [Guide Errata](Guide-Errata).
 
 ## 3.3 Schedule Day
 
@@ -56,9 +60,10 @@ Defaults: Heat 62 °F, Cool 85 °F, Fan Auto.
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **21 bytes** |
 | Read selector | **Required** — day index as Read Request data: `0`–`6` = Sunday–Saturday |
 
-Programs the four daily events (Wake, Leave, Return, Sleep). Events are ordered by **start time**, not event name. Deadband rules apply on write when mode is Auto.
+Programs the four daily events (Wake, Leave, Return, Sleep). Events are ordered by **start time**, not event name. Deadband violations on write are **rejected with a NACK** (out of range) when the thermostat is in Auto — unlike Setpoint & Mode 2.1, which auto-corrects.
 
 ### Payload
 
@@ -107,6 +112,8 @@ Each of Wake / Leave / Return / Sleep uses five bytes:
 
 See [Temperature Encoding](Temperature-Encoding) for setpoint bits.
 
+> **Guide typo:** heat setpoint ranges read "4-32: Heat Setpoint **32**-63: Reserved" — overlapping at 32; presumed intent is 33–63 reserved. See [Guide Errata](Guide-Errata).
+
 ## 3.4 Schedule Hold
 
 | | |
@@ -140,6 +147,7 @@ NACK if DEH written when dehumidification not installed / wrong vacation config,
 |--|--|
 | COS | Yes |
 | Access | R/W |
+| Data length | **1 byte** |
 
 | Byte | Field |
 |-----:|-------|
